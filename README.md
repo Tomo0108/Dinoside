@@ -14,7 +14,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Tomo0108/Dinoside/releases/latest"><img src="docs/assets/pixel/platforms.webp" width="832" alt="Windows / macOS ・ C# ・ .NET Framework 4 / .NET 10（最新リリースへ）"></a>
+  <a href="https://github.com/Tomo0108/Dinoside/releases/latest"><img src="https://img.shields.io/github/v/release/Tomo0108/Dinoside?style=flat-square&amp;label=release&amp;color=99572f" alt="最新リリース"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-4f6d7a?style=flat-square" alt="Windows / macOS">
+  <img src="https://img.shields.io/badge/language-C%23-5b7b65?style=flat-square" alt="C#">
+  <img src="https://img.shields.io/badge/.NET-Framework%204%20%7C%2010-6b5b7b?style=flat-square" alt=".NET Framework 4 / .NET 10">
 </p>
 
 <p align="center">
