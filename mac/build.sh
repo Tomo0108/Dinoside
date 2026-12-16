@@ -11,7 +11,12 @@ app="$out/Dinoside.app"
 bin="$app/Contents/MacOS"
 res="$app/Contents/Resources"
 mkdir -p "$bin" "$res" "$out/Dinoside.iconset"
-dotnet publish mac/Dinoside.csproj -c Release -r "osx-$arch" --self-contained true -p:DebugType=None -o "$bin"
+dotnet publish mac/Dinoside.csproj -c Release -r "osx-$arch" --self-contained true \
+  -p:PublishSingleFile=true -p:DebugType=None -o "$out/publish"
+cp "$out/publish/Dinoside" "$out/publish/"*.dylib "$bin/"
+for notice in "$out/publish/"*.txt; do
+  if [[ -f "$notice" ]]; then cp "$notice" "$res/"; fi
+done
 cp mac/Info.plist "$app/Contents/"
 cp "$HOME/.nuget/packages/skiasharp/3.119.1/LICENSE.txt" "$res/SkiaSharp.txt"
 for n in 16 32 128 256 512; do
