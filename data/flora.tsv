@@ -1,0 +1,372 @@
+AQ	Snow Hill Island	72.2	66	broad
+AQ	Snow Hill Island	72.2	66	cone
+AQ	Snow Hill Island	72.2	66	fern
+AQ	Snow Hill Island	72.2	66	rush
+AR	Allen	72.2	66	broad
+AR	Allen	72.2	66	cone
+AR	Allen	72.2	66	fern
+AR	Allen	72.2	66	rush
+AR	Allen	83.6	66	broad
+AR	Allen	83.6	66	cone
+AR	Allen	83.6	66	fern
+AR	Anacleto	83.6	72.2	broad
+AR	Bajo de la Carpa	85.7	83.6	broad
+AR	Bajo de la Carpa	85.7	83.6	cone
+AR	Bajo de la Carpa	85.7	83.6	fern
+AR	Bajo de la Carpa	85.7	83.6	rush
+AR	Cañadón Asfalto	165.3	154.8	cone
+AR	Cañadón Asfalto	165.3	154.8	fern
+AR	Cañadón Asfalto	165.3	154.8	rush
+AR	Cañadón Asfalto	174.7	161.5	fern
+AR	Cañadón Asfalto	174.7	161.5	rush
+AR	Cañadón Asfalto	180.4	168.6	cone
+AR	Cañadón Asfalto	184.2	170.9	cone
+AR	Cañadón Calcáreo	157.9	143.1	cone
+AR	Cañadón Calcáreo	157.9	143.1	fern
+AR	Cañadón Calcáreo	157.9	143.1	rush
+AR	Cerro Barcino	113.2	100.5	broad
+AR	Cerro Fortaleza	83.6	72.2	broad
+AR	Cerro Fortaleza	83.6	72.2	cone
+AR	Cerro Fortaleza	83.6	72.2	fern
+AR	Cerro Fortaleza	83.6	72.2	rush
+AR	Chorrillo	72.2	66	broad
+AR	Chorrillo	72.2	66	cone
+AR	Chorrillo	72.2	66	fern
+AR	Chorrillo	72.2	66	rush
+AR	Huincul	110.1	106.3	broad
+AR	Huincul	110.1	106.3	cone
+AR	Huincul	110.1	106.3	fern
+AR	Huincul	110.1	106.3	rush
+AR	Ischigualasto	237	205.7	rush
+AR	La Colonia	72.2	61.66	broad
+AR	La Colonia	72.2	61.66	cone
+AR	La Colonia	72.2	61.66	fern
+AR	La Colonia	72.2	61.66	rush
+AR	La Colonia	72.2	66	broad
+AR	La Colonia	72.2	66	cone
+AR	La Colonia	72.2	66	fern
+AR	La Colonia	72.2	66	rush
+AR	Lago Colhué Huapi	72.2	66	broad
+AR	Lago Colhué Huapi	72.2	66	cone
+AR	Lago Colhué Huapi	72.2	66	fern
+AR	Lago Colhué Huapi	72.2	66	rush
+AR	Las Curtiembres	83.6	72.2	broad
+AR	Las Curtiembres	83.6	72.2	cone
+AR	Las Curtiembres	83.6	72.2	fern
+AR	Las Curtiembres	83.6	72.2	rush
+AR	Lohan Cura	113.2	110.1	fern
+AR	Los Alamitos	72.2	66	cone
+AR	Mulichinco	137.05	132.6	cone
+AR	Portezuelo	93.9	85.7	broad
+AR	Portezuelo	93.9	85.7	cone
+AR	Rayoso	121.4	119.57	broad
+AU	"Wonthaggi"	125.77	121.4	cone
+AU	Eumeralla	106.3	100.5	fern
+AU	Eumeralla	106.3	100.5	rush
+AU	Eumeralla	113.2	110.1	fern
+AU	Eumeralla	119.57	110.1	cone
+AU	Eumeralla	119.57	110.1	fern
+AU	Eumeralla	119.57	110.1	rush
+AU	Eumeralla	119.57	113.2	fern
+AU	Griman Creek	100.5	93.9	fern
+AU	Griman Creek	100.5	93.9	rush
+AU	Walloon Coal Measures	174.7	161.5	cone
+AU	Walloon Coal Measures	174.7	161.5	fern
+AU	Walloon Coal Measures	174.7	161.5	rush
+AU	Winton	100.5	89.8	broad
+AU	Winton	100.5	89.8	cone
+AU	Winton	100.5	89.8	fern
+AU	Winton	100.5	89.8	rush
+AU	Winton	100.5	93.9	cone
+AU	Winton	100.5	93.9	fern
+AU	Winton	100.5	93.9	rush
+BE	Maastricht	72.2	66	broad
+BE	Sainte-Barbe Clays	125.77	119.57	broad
+BE	Sainte-Barbe Clays	125.77	119.57	cone
+BE	Sainte-Barbe Clays	125.77	119.57	cycad
+BE	Sainte-Barbe Clays	125.77	119.57	fern
+BR	Alcântara	100.5	93.9	cone
+BR	Alcântara	100.5	93.9	fern
+BR	Alcântara	100.5	93.9	rush
+BR	Caturrita	227.3	205.7	cone
+BR	Crato	119.57	113.2	broad
+BR	Crato	119.57	113.2	cone
+BR	Crato	119.57	113.2	rush
+BR	Romualdo	119.57	113.2	broad
+BR	Santa Maria	241.464	237	cone
+BR	Santa Maria	241.464	237	fern
+BR	Santa Maria	247	237	cone
+CA	Bearpaw Shale	83.6	72.2	broad
+CA	Clearwater	121.4	113.2	broad
+CA	Clearwater	121.4	113.2	cone
+CA	Clearwater	121.4	113.2	fern
+CA	Clearwater	121.4	113.2	rush
+CA	Dinosaur Park	83.6	72.2	broad
+CA	Dinosaur Park	83.6	72.2	cone
+CA	Dinosaur Park	83.6	72.2	fern
+CA	Dinosaur Park	83.6	72.2	rush
+CA	Foremost	83.6	72.2	fern
+CA	Frenchman	72.2	66	broad
+CA	Frenchman	72.2	66	fern
+CA	Horseshoe Canyon	72.2	66	broad
+CA	Horseshoe Canyon	72.2	66	cone
+CA	Horseshoe Canyon	72.2	66	fern
+CA	Horseshoe Canyon	83.6	66	broad
+CA	Horseshoe Canyon	83.6	66	cone
+CA	Horseshoe Canyon	83.6	66	fern
+CA	Horseshoe Canyon	83.6	72.2	cone
+CA	Horseshoe Canyon	83.6	72.2	fern
+CA	Milk River	85.7	83.6	broad
+CA	Milk River	85.7	83.6	cone
+CA	Milk River	85.7	83.6	fern
+CA	Milk River	85.7	83.6	rush
+CA	Oldman	83.6	72.2	broad
+CA	Oldman	83.6	72.2	cone
+CA	Oldman	83.6	72.2	fern
+CA	Scollard	72.2	61.66	fern
+CA	Scollard	72.2	61.66	rush
+CA	Scollard	72.2	66	broad
+CA	Scollard	72.2	66	cone
+CA	Scollard	72.2	66	fern
+CA	Scollard	72.2	66	rush
+CA	St. Mary River	83.6	66	broad
+CA	St. Mary River	83.6	66	cone
+CA	St. Mary River	83.6	66	fern
+CA	St. Mary River	83.6	66	rush
+CA	Wapiti	83.6	66	broad
+CA	Wapiti	83.6	72.2	broad
+CA	Wapiti	83.6	72.2	fern
+CH	Reuchenette	154.8	152.21	cone
+CL	Toqui	149.2	143.1	cone
+CN	Bayangobi	121.4	113.2	broad
+CN	Bayangobi	121.4	113.2	rush
+CN	Iren Dabasu	83.6	72.2	broad
+CN	Iren Dabasu	83.6	72.2	cone
+CN	Iren Dabasu	83.6	72.2	fern
+CN	Longjiang	161.5	143.1	cone
+CN	Longjiang	161.5	143.1	fern
+CN	Nanyuan	161.5	143.1	broad
+CN	Nanyuan	161.5	143.1	cone
+CN	Nanyuan	161.5	143.1	fern
+CN	Nanyuan	161.5	143.1	rush
+CN	Shaximiao	174.7	161.5	cone
+CN	Tiaojishan	168.2	152.21	cone
+CN	Tiaojishan	168.2	152.21	fern
+CN	Yimen	201.4	174.7	cone
+CN	Yimen	201.4	174.7	fern
+CN	Yixian	125.77	119.57	broad
+CN	Yixian	125.77	119.57	cone
+CN	Yixian	125.77	119.57	fern
+CN	Yixian	125.77	121.4	broad
+CN	Yuliangzi	72.2	66	broad
+CN	Yuliangzi	72.2	66	cone
+CN	Yuliangzi	72.2	66	fern
+CN	Zhonggou	113.2	110.1	broad
+CZ	Peruc-Korycany	100.5	93.9	broad
+DE	Painten	152.21	149.2	cone
+DE	Painten	152.21	149.2	rush
+DE	Trossingen	205.7	201.4	cone
+DE	Trossingen	205.7	201.4	fern
+DK	Jydegaard	139.1	137.05	cone
+DK	Jydegaard	139.1	137.05	fern
+DK	Jydegaard	139.1	137.05	rush
+EG	Bahariya	100.5	93.9	broad
+EG	Bahariya	100.5	93.9	cone
+EG	Bahariya	100.5	93.9	fern
+EG	Bahariya	100.5	93.9	rush
+EG	Bahariya	106.3	100.5	broad
+EG	Bahariya	106.3	100.5	fern
+EG	Bahariya	106.3	100.5	rush
+EG	Bahariya	106.3	93.9	broad
+EG	Bahariya	106.3	93.9	fern
+EG	Bahariya	106.3	93.9	rush
+ES	Arcillas de Morella	121.4	119.57	rush
+ES	Arcillas de Morella	125.77	121.4	cone
+ES	Arcillas de Morella	125.77	121.4	rush
+ES	Escucha	113.2	110.1	broad
+ES	Escucha	113.2	110.1	cone
+ES	La Huérguina	125.77	121.4	broad
+ES	La Huérguina	125.77	121.4	cone
+ES	La Huérguina	125.77	121.4	fern
+ES	La Huérguina	125.77	121.4	rush
+ES	La Posa	72.2	66	broad
+ES	La Posa	72.2	66	cone
+ES	La Posa	72.2	66	fern
+ES	La Posa	72.2	66	rush
+ES	Talarn	72.2	66	broad
+FR	Calcaires de Clerval	159	154.8	cone
+FR	Marnes bleues	110.1	106.3	cone
+FR	Marnes bleues	110.1	106.3	fern
+FR	Marnes bleues	110.1	106.3	rush
+FR	Moon-Airel	205.7	199.5	fern
+FR	Moon-Airel	205.7	199.5	rush
+IN	Kaladongar	174.7	168.6	cone
+IN	Kota	161.5	143.1	rush
+IN	Lameta	72.2	66	broad
+IN	Lameta	72.2	66	fern
+JP	Kashima	89.8	83.6	cone
+JP	Kita-ama	72.2	66	broad
+JP	Kuwajima	125.77	121.4	broad
+JP	Kuwajima	125.77	121.4	cone
+JP	Kuwajima	125.77	121.4	fern
+KZ	Bostobe	85.7	72.2	broad
+MN	Baynshire	100.5	83.6	broad
+MN	Baynshire	100.5	83.6	cone
+MN	Nemegt	72.2	66	broad
+MX	Aguja	83.6	72.2	broad
+MX	Aguja	83.6	72.2	cone
+MX	Cerro del Pueblo	83.6	72.2	broad
+MX	Cutzamala	85.7	83.6	broad
+NE	Elrhaz	121.4	113.2	cone
+NE	Elrhaz	121.4	113.2	fern
+PL	Grabowa	237	205.7	cone
+PT	Alcobaça	154.8	149.2	cone
+PT	Alcobaça	154.8	149.2	fern
+PT	Alcobaça	154.8	149.2	rush
+RO	Densuș-Ciula	72.2	66	broad
+RO	Densuș-Ciula	72.2	66	cone
+RO	Densuș-Ciula	72.2	66	fern
+RO	Densuș-Ciula	72.2	66	rush
+RO	Sebeş	72.2	66	cone
+RU	Ilek	121.4	113.2	fern
+RU	Itat	168.2	165.3	broad
+RU	Itat	168.2	165.3	cone
+RU	Itat	168.2	165.3	fern
+RU	Itat	170.9	165.3	cone
+RU	Itat	170.9	165.3	fern
+RU	Murtoi	137.05	132.6	cone
+RU	Murtoi	137.05	132.6	fern
+RU	Udurchukan	72.2	66	broad
+RU	Udurchukan	72.2	66	cone
+RU	Ukureyskaya	168.2	165.3	cone
+RU	Ukureyskaya	168.2	165.3	fern
+RU	Ukureyskaya	168.2	165.3	rush
+UK	Ashdown	139.1	132.6	fern
+UK	Chipping Norton Limestone	168.2	165.3	cone
+UK	Forest Marble	168.2	165.3	fern
+UK	Rutland	168.6	168.2	cone
+UK	Rutland	168.6	168.2	fern
+UK	Taynton Limestone	168.2	165.3	broad
+UK	Taynton Limestone	168.2	165.3	cone
+UK	Taynton Limestone	168.2	165.3	cycad
+UK	Taynton Limestone	168.2	165.3	fern
+UK	Taynton Limestone	168.2	165.3	rush
+UK	Tunbridge Wells Sand	137.05	125.77	fern
+UK	Tunbridge Wells Sand	137.05	132.6	cone
+UK	Tunbridge Wells Sand	137.05	132.6	fern
+UK	Wadhurst Clay	137.05	132.6	fern
+UK	Wadhurst Clay	137.05	132.6	rush
+UK	Weald Clay	125.77	121.4	broad
+UK	Weald Clay	125.77	121.4	cone
+UK	Weald Clay	125.77	121.4	fern
+UK	Weald Clay	125.77	121.4	rush
+UK	Weald Clay	132.6	125.77	broad
+UK	Weald Clay	132.6	125.77	fern
+UK	Weald Clay	132.6	125.77	rush
+UK	Wessex	125.77	121.4	rush
+UK	Wessex	139.1	121.4	fern
+US	Aguja	83.6	72.2	broad
+US	Aguja	83.6	72.2	cone
+US	Arundel Clay	119.57	113.2	broad
+US	Arundel Clay	119.57	113.2	cone
+US	Arundel Clay	119.57	113.2	fern
+US	Arundel Clay	119.57	113.2	rush
+US	Blackleaf	106.3	100.5	broad
+US	Cedar Mountain	100.5	93.9	broad
+US	Cedar Mountain	100.5	93.9	cone
+US	Cedar Mountain	100.5	93.9	fern
+US	Cedar Mountain	100.5	93.9	rush
+US	Cedar Mountain	113.2	100.5	broad
+US	Cedar Mountain	113.2	100.5	cone
+US	Cedar Mountain	113.2	100.5	fern
+US	Cedar Mountain	113.2	100.5	rush
+US	Cedar Mountain	143.1	100.5	fern
+US	Chinle	205.7	201.4	rush
+US	Chinle	227.3	205.7	cone
+US	Chinle	227.3	205.7	fern
+US	Chinle	227.3	205.7	rush
+US	Chinle	237	201.4	cone
+US	Chinle	237	201.4	rush
+US	Chinle	237	205.7	cone
+US	Chinle	237	227.3	cone
+US	Chinle	237	227.3	fern
+US	Chinle	237	227.3	rush
+US	Claggett	83.6	72.2	fern
+US	Coachman	83.6	72.2	broad
+US	Coachman	83.6	72.2	fern
+US	Dakota	100.5	93.9	broad
+US	Dakota	100.5	93.9	fern
+US	Dakota	100.5	93.9	rush
+US	Dakota	106.3	100.5	broad
+US	Dakota	106.3	93.9	broad
+US	Dakota	106.3	93.9	fern
+US	Dakota	143.1	93.9	broad
+US	Dakota	143.1	93.9	fern
+US	Denver	72.2	63.4	fern
+US	Denver	72.2	66	broad
+US	Denver	72.2	66	fern
+US	Frontier	100.5	66	broad
+US	Frontier	100.5	66	cone
+US	Frontier	100.5	66	fern
+US	Frontier	100.5	93.9	broad
+US	Frontier	100.5	93.9	fern
+US	Fruitland	83.6	72.2	broad
+US	Hell Creek	72.2	66	broad
+US	Hell Creek	72.2	66	cone
+US	Hell Creek	72.2	66	fern
+US	Hell Creek	72.2	66	rush
+US	Holly Creek	121.4	100.5	rush
+US	Javelina	72.2	66	broad
+US	Judith River	83.6	72.2	broad
+US	Judith River	83.6	72.2	cone
+US	Judith River	83.6	72.2	fern
+US	Judith River	83.6	72.2	rush
+US	Kaiparowits	83.6	72.2	cone
+US	Kirtland	83.6	72.2	broad
+US	Kirtland	83.6	72.2	cone
+US	Kirtland	83.6	72.2	fern
+US	Kirtland	83.6	72.2	rush
+US	Lakota	143.1	100.5	cone
+US	Lakota	143.1	100.5	fern
+US	Lance	72.2	66	broad
+US	Lance	72.2	66	cone
+US	Lance	72.2	66	fern
+US	Lance	72.2	66	rush
+US	Laramie	72.2	66	broad
+US	Laramie	72.2	66	cone
+US	Laramie	72.2	66	fern
+US	Lewisville	100.5	93.9	broad
+US	Morrison	152.21	145.06	cone
+US	Morrison	152.21	145.06	fern
+US	Morrison	154.8	143.1	broad
+US	Morrison	154.8	143.1	cone
+US	Morrison	154.8	143.1	cycad
+US	Morrison	154.8	143.1	fern
+US	Morrison	154.8	143.1	rush
+US	Morrison	154.8	149.2	cone
+US	Morrison	154.8	149.2	fern
+US	Morrison	154.8	149.2	rush
+US	Morrison	157.9	152.21	fern
+US	Morrison	161.5	143.1	cone
+US	Morrison	161.5	143.1	fern
+US	Ojo Alamo	72.2	66	rush
+US	Patuxent	121.4	110.1	fern
+US	Patuxent	121.4	113.2	cone
+US	Patuxent	121.4	113.2	fern
+US	Patuxent	121.4	113.2	rush
+US	Patuxent	125.77	113.2	fern
+US	Pierre Shale	83.6	72.2	broad
+US	Prince Creek	72.2	66	broad
+US	Prince Creek	72.2	66	fern
+US	Purgatoire	113.2	100.5	fern
+US	Turney Ranch	106.3	93.9	cone
+US	Twin Mountains	119.57	113.2	rush
+US	Wahweap	83.6	72.2	broad
+US	Wahweap	83.6	72.2	cone
+US	Wahweap	83.6	72.2	rush
+UZ	Khodzhakul	100.5	93.9	broad
+UZ	Khodzhakul	100.5	93.9	cone
+UZ	Khodzhakul	100.5	93.9	rush
+ZA	Kirkwood	143.1	132.6	cone
+ZA	Kirkwood	143.1	132.6	fern
+ZA	Kirkwood	143.1	132.6	rush

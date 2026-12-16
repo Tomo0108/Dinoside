@@ -1,0 +1,12 @@
+100 332
+200 615
+300 856
+400 1046
+500 1219
+600 1366
+700 1493
+800 1603
+OK: 1629 species in 824 land stops
+Sprites: 1629 species. Missing: 
+Unique plates: 1629
+OK: 1629 species in 1894 mixed stops, all sprites nonempty

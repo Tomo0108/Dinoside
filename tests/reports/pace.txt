@@ -1,0 +1,2 @@
+PASS mean 4.47, cruising 3.60..5.53, last step 1.01, escape 27.90 px/s
+PASS Tyrannosaurus cruise 8.44702606885533

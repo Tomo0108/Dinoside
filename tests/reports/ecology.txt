@@ -1,0 +1,10 @@
+generator chi-square 17.1 (99.9% limit 43.8)
+960x148: capacity 9, predator share 15.0%, large adult predators at scene start 0:248 1:51 2:0 3:0 4:0 5:0 6:0 7:0, distinct species 836
+  1 hour at Bajada Colorada: quota 1, peak predator load 2.00, peak large adult predators 2, births 68, deaths 174
+1920x148: capacity 19, predator share 14.5%, large adult predators at scene start 0:200 1:76 2:23 3:0 4:0 5:0 6:0 7:0, distinct species 1008
+  1 hour at Oldman: quota 2, peak predator load 3.00, peak large adult predators 3, births 238, deaths 347
+3840x148: capacity 38, predator share 14.1%, large adult predators at scene start 0:185 1:53 2:48 3:13 4:0 5:0 6:0 7:0, distinct species 1121
+  1 hour at Tendaguru: quota 3, peak predator load 3.50, peak large adult predators 3, births 485, deaths 637
+210x650: capacity 8, predator share 17.6%, large adult predators at scene start 0:252 1:48 2:0 3:0 4:0 5:0 6:0 7:0, distinct species 819
+  1 hour at : quota 1, peak predator load 2.00, peak large adult predators 2, births 74, deaths 156
+PASS

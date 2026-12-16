@@ -1,0 +1,39 @@
+# Build output
+/Dinoside.exe
+*.exe
+*.pdb
+*.obj
+bin/
+obj/
+.vs/
+
+# Saves and per-machine settings written next to the exe
+/autosave.dino
+/autosave.dino.bak
+/clock.ini
+/edge.ini
+/photos/
+
+# Local history, recordings and test output
+/backups/
+/previews/
+/tests/output/
+/tests/standalone/
+/tests/ecology-patch/
+/tests/*.zip
+
+# Downloaded source data (URLs are in docs/guide.md)
+/data/raw/
+
+# Fonts: redistribution terms not confirmed. See assets/README.md
+/assets/*
+!/assets/README.md
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+*~
+__pycache__/
+Thumbs.db
+Desktop.ini

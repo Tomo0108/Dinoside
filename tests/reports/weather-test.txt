@@ -1,0 +1,2 @@
+PASS storm onset, reload, terrain occlusion, clearing
+PASS young predator, turn before attack, cancelled hunt, sleeping pair

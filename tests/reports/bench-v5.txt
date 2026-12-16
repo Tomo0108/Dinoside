@@ -1,0 +1,6 @@
+first=98.0 ms max=98.0 ms
+width=960 scenes=40 samples=36154 overlap=3.26% offscreen=0.08% turns=2965 rapid=0 births=130 deaths=106 attacks=394 frame_p50=2.62ms p95=6.94ms
+walk rest brood look forage eat sleep hunt run dust follow warn play catchup meals=868 alarms=236
+first=1.4 ms max=4.5 ms
+width=210 scenes=40 samples=30279 overlap=0.22% offscreen=0.07% turns=2678 rapid=0 births=111 deaths=104 attacks=275 frame_p50=1.37ms p95=3.41ms
+walk play sleep forage look eat dust rest brood follow hunt run warn catchup meals=886 alarms=138

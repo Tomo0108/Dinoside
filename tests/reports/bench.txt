@@ -1,0 +1,6 @@
+first=283.1 ms max=283.1 ms
+width=960 scenes=23 samples=23258 overlap=1.26% offscreen=0.46% turns=1882 rapid=0 births=49 deaths=123 attacks=59 frame_p50=11.07ms p95=23.14ms
+walk look forage herd lead eat rest brood hunt run feed follow catchup roost sleep watch call answer warn fish play glide settle chew drink startled spar lock meals=475 alarms=31
+first=56.5 ms max=65.1 ms
+width=210 scenes=23 samples=21882 overlap=0.26% offscreen=0.42% turns=2067 rapid=0 births=44 deaths=116 attacks=83 frame_p50=8.14ms p95=13.35ms
+walk play eat forage rest brood look follow run hunt call answer feed roost sleep catchup fish spar lock warn watch startled glide settle drink herd lead meals=366 alarms=40

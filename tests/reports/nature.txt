@@ -1,0 +1,24 @@
+Tremor samples 23
+PASS 960 cooled flow pixels 3748, tremor displacements 23
+Tremor samples 23
+PASS 210 cooled flow pixels 4464, tremor displacements 23
+PASS late ignition finishes before automatic scene change
+PASS zero and full wind, one contiguous burn, both directions, edge to edge
+PASS steady direction and continuous clouds -2.02449894193769 to -0.780381144225688
+Brachiosaurus eat target 376 gap 114.789378522271
+PASS high browse
+browser Agustinia ligabuei eat height 52
+browser Abydosaurus mcintoshi eat height 92
+browser Abdarainurus barsboldi eat height 64
+browser Aardonyx celestae eat height 49
+PASS six skeleton silhouettes
+PASS moving water highlights
+PASS no fires at lakes, polar shore or estuary, including resize and old saves
+PASS fire and storm disabled, storm only, fire only
+fire: dead hp=-0.0261836406168659 survivor run distance=79.6510866901038
+PASS fire simulation independent of rendering
+PASS ignition, escape, reload, extinction
+PASS smoke onset, peak, saved haze and clearing
+PASS every terrain band burns
+PASS escape, fatal exposure, ash persistence, restore, vertical, calm
+PASS previews

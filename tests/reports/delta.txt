@@ -1,0 +1,37 @@
+Spinosaurus aegyptiacus pool 7
+Suchomimus tenerensis pool 8
+Baryonyx walkeri pool 7
+PASS wet field, scrape display and species check
+predation feed dead hp -0.16
+PASS sustained feeding after capture
+PASS morning hold and overlapping sleep
+ford 0 cleaned 118
+ford 1 cleaned 42
+ford 2 cleaned 0
+PASS sky audit 210 scene 0 removed 11
+PASS sky audit 210 scene 1 removed 7
+PASS sky audit 210 scene 2 removed 18
+PASS sky audit 210 scene 3 removed 0
+PASS sky audit 210 scene 4 removed 18
+PASS sky audit 210 scene 5 removed 3
+PASS sky audit 210 scene 6 removed 584
+PASS sky audit 210 scene 7 removed 0
+PASS sky audit 210 scene 8 removed 0
+PASS sky audit 960 scene 0 removed 1
+PASS sky audit 960 scene 1 removed 0
+PASS sky audit 960 scene 2 removed 0
+PASS sky audit 960 scene 3 removed 0
+PASS sky audit 960 scene 4 removed 5
+PASS sky audit 960 scene 5 removed 0
+PASS sky audit 960 scene 6 removed 118
+PASS sky audit 960 scene 7 removed 42
+PASS sky audit 960 scene 8 removed 0
+PASS sky audit 5262 scene 0 removed 119
+PASS sky audit 5262 scene 1 removed 0
+PASS sky audit 5262 scene 2 removed 182
+PASS sky audit 5262 scene 3 removed 8
+PASS sky audit 5262 scene 4 removed 74
+PASS sky audit 5262 scene 5 removed 145
+PASS sky audit 5262 scene 6 removed 2104
+PASS sky audit 5262 scene 7 removed 1422
+PASS sky audit 5262 scene 8 removed 0

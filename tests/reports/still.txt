@@ -1,0 +1,1 @@
+PASS all 25 rigs: blocked, passive shifts, restart

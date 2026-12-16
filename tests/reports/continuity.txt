@@ -1,0 +1,15 @@
+PASS scene 0 + 150 identical simulation ticks
+PASS scene 1 + 150 identical simulation ticks
+PASS scene 2 + 150 identical simulation ticks
+PASS scene 3 + 150 identical simulation ticks
+PASS scene 4 + 150 identical simulation ticks
+PASS corrupt file recovery
+PASS polar restore and portrait layout
+PASS 180 second solar cycle from saved phase
+Child catchups: 24, shared naps: 57
+Species present: Ankylosaurus magniventris x2, Leptoceratops gracilis x2, Saurornitholestes langstoni x1, Saurornithoides mongoliensis x1, Anzu wyliei x2, Triceratops horridus x1
+PASS same site 1 hour; population 9, max generation 9
+PASS journal filters and selection
+PASS journal header
+PASS journal: 54 taxa
+PASS marine journal, save and ocean selection

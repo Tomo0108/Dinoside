@@ -1,0 +1,29 @@
+PASS 8192 master 0 centre exact
+PASS 8192 master 1 centre exact
+PASS 8192 master 2 centre exact
+PASS 8192 master 3 centre exact
+PASS 8192 master 4 centre exact
+PASS 8192 master 5 centre exact
+PASS 8192 master 6 centre exact
+PASS 8192 master 7 centre exact
+PASS 8192 master 8 centre exact
+PASS 8192 master 9 centre exact
+PASS 8192 master 10 centre exact
+PASS 8192 master 11 centre exact
+PASS calm sky motion 0 186847
+Sunset exposure 0.32806589549614 rim 0.514273798730801
+PASS reflection follows visible disc from noon to sunset
+PASS sunset on silhouette 2611
+PASS calm sky motion 2 41780
+PASS calm sky motion 3 71297
+PASS calm sky motion 4 54054
+PASS calm sky motion 4 9116
+PASS calm sky motion 4 54457
+PASS calm sky motion 4 5826
+PASS calm sky motion 4 55859
+PASS calm sky motion 4 7202
+Polar mask 2631 max abrupt changes per row 561
+Polar mask 960 max abrupt changes per row 161
+Polar mask 210 max abrupt changes per row 56
+PASS panorama renders
+PASS steady direction and continuous clouds -2.02449894193769 to -0.780381144225688

@@ -1,0 +1,4 @@
+width=960 scenes=39 samples=42616 overlap=1.66% offscreen=0.00% turns=2916 rapid=0 births=163 deaths=106 attacks=202 frame_p50=2.29ms p95=6.16ms
+walk dust eat rest play look sleep follow hunt run
+width=210 scenes=39 samples=34492 overlap=0.87% offscreen=0.06% turns=2923 rapid=0 births=148 deaths=145 attacks=375 frame_p50=1.35ms p95=3.05ms
+walk sleep play rest eat dust look follow hunt run

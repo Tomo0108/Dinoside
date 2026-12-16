@@ -1,0 +1,12 @@
+PASS 4 seasons field 0
+PASS 4 seasons field 1
+PASS 4 seasons field 2
+PASS 4 seasons field 3
+PASS 4 seasons field 4
+PASS nest defence, reload and calm mode
+PASS gradual accumulation and thaw
+PASS no shafts over forest lake after rain
+PASS rain gap visible
+PASS open lake, rain timeout, ravine and population
+PASS 240 seconds of prevailing wind
+PASS jungle, reload, resize, night and exit

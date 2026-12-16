@@ -1,0 +1,5 @@
+Records 3778, names 1629, rigs 25, distinct rendered frames 1629
+
+Individual plates 1629, silhouettes 1629, at 54px 1629, posed field masks 1629
+
+Distinct walking profiles 1629

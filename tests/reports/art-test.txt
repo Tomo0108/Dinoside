@@ -1,0 +1,9 @@
+PASS grounded walk, low glide, forward landing 1
+PASS grounded walk, low glide, forward landing -1
+Archaeopteryx lithographica 224 x 91 ; field width 87.7642160231379
+Tyrannosaurus rex 224 x 126 ; field width 180.072399148894
+Tarbosaurus bataar 224 x 126 ; field width 160.424307512947
+Spinosaurus aegyptiacus 224 x 130 ; field width 110.201937307958
+PASS smooth emergency landing in rain
+PASS walk, launch, mid-flight save, landing
+PASS herbivore diet, carcass avoidance, save recovery

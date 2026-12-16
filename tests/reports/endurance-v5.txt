@@ -1,0 +1,13 @@
+hour 1: scene transitions 39, resizes 37, frames sampled 108, managed heap 25 MiB
+hour 2: scene transitions 78, resizes 74, frames sampled 217, managed heap 18 MiB
+hour 3: scene transitions 117, resizes 111, frames sampled 326, managed heap 18 MiB
+hour 4: scene transitions 157, resizes 148, frames sampled 435, managed heap 17 MiB
+hour 5: scene transitions 196, resizes 185, frames sampled 544, managed heap 18 MiB
+hour 6: scene transitions 236, resizes 222, frames sampled 653, managed heap 20 MiB
+hour 7: scene transitions 275, resizes 259, frames sampled 761, managed heap 20 MiB
+hour 8: scene transitions 314, resizes 296, frames sampled 870, managed heap 18 MiB
+hour 9: scene transitions 353, resizes 333, frames sampled 979, managed heap 26 MiB
+hour 10: scene transitions 393, resizes 370, frames sampled 1088, managed heap 19 MiB
+hour 11: scene transitions 432, resizes 407, frames sampled 1197, managed heap 20 MiB
+hour 12: scene transitions 471, resizes 444, frames sampled 1306, managed heap 18 MiB
+PASS 12 simulated hours; visits by scene 208,53,53,53,104; peak population 69

@@ -1,0 +1,11 @@
+herd seconds 48.1
+lock seconds 0
+feed seconds 109.7
+roost seconds 184.4
+sleep seconds 258.1
+hunt seconds 15.9
+Stegosaurus stenops True
+Triceratops horridus True
+Tyrannosaurus rex True
+Mei long True
+Oryctodromeus cubicularis True

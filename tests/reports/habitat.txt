@@ -1,0 +1,14 @@
+Unique silhouettes 144
+Mussaurus patagonicus cohort
+Borealopelta markmitchelli target 5
+Oryctodromeus cubicularis excavate
+Gorgosaurus libratus settle
+Edmontosaurus regalis chew
+Mei long settle
+Reel 0 eat
+Reel 1 excavate
+Reel 2 cohort
+Reel 3 chew
+Reel 4 settle
+Reel 5 inspect
+PASS

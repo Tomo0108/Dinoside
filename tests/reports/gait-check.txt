@@ -1,0 +1,5 @@
+PASS depth 960 species 1629
+PASS depth 210 species 1629
+PASS speed 0.14, legs 32640, planted 20692, max raster drift 0 px
+PASS speed 0.65, legs 32640, planted 19748, max raster drift 0 px
+PASS speed 1, legs 32640, planted 18016, max raster drift 0 px
