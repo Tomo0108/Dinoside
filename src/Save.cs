@@ -17,7 +17,7 @@ sealed class SimulationRandom {
 }
 partial class World {
  const int version=507;
- public static readonly string saveFile=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"autosave.dino");
+ public static readonly string saveFile=Path.Combine(GamePaths.Directory,"autosave.dino");
  public bool backupUsed,saveFailed;
  static byte[] catalogHash;
  static byte[] CatalogHash(){

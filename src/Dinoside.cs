@@ -7,6 +7,13 @@ using System.IO;
 using System.Linq;
 [assembly:System.Reflection.AssemblyTitle("Dinoside")]
 [assembly:System.Reflection.AssemblyProduct("Dinoside")]
+static class GamePaths {
+#if MAC
+ public static string Directory=>MacApp.Data;
+#else
+ public static string Directory=>AppDomain.CurrentDomain.BaseDirectory;
+#endif
+}
 partial class Strip:Form {
  World world;
  int edge=1;
@@ -16,7 +23,7 @@ partial class Strip:Form {
  double last;
  bool dragging,moved;
  Point anchor;
- string settings=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"edge.ini");
+ string settings=Path.Combine(GamePaths.Directory,"edge.ini");
  bool testing,paused;
  double remainder,nextSave=30;
  void SaveSession(){
@@ -33,7 +40,7 @@ partial class Strip:Form {
   finally{last=watch.Elapsed.TotalSeconds;tick.Interval=world.eco?83:33;tick.Start();Invalidate();}
  }
  void Snapshot(){
-  string folder=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"photos");
+  string folder=Path.Combine(GamePaths.Directory,"photos");
   try{
    Directory.CreateDirectory(folder);
    string path=Path.Combine(folder,"Dinoside-"+DateTime.Now.ToString("yyyyMMdd-HHmmss-fff")+".png");
@@ -213,6 +220,9 @@ partial class Strip:Form {
   var screen=Screen.FromRectangle(area);
   var full=screen.Bounds;
   int thickness=MeasureBand(full,n,sizes[n/2]);
+#if MAC
+  Bounds=Clamp(area,n,thickness);
+#else
   if(BarAllowed){
    RegisterBar();
    var band=ReserveBand(screen,n,thickness);
@@ -221,6 +231,7 @@ partial class Strip:Form {
   }else{
    Bounds=Clamp(area,n,thickness);
   }
+#endif
   Size canvas=CanvasSize(ClientSize,n);
   int lw=canvas.Width,lh=canvas.Height;
   if(world==null)world=new World(lw,lh,Environment.TickCount);
@@ -237,11 +248,12 @@ partial class Strip:Form {
    e.Graphics.DrawImage(frame,(ClientSize.Width-width)/2,edge<2?ClientSize.Height-height:(ClientSize.Height-height)/2,width,height);
   }else e.Graphics.DrawImage(frame,ClientRectangle);
  }
+#if !MAC
  [System.Runtime.InteropServices.DllImport("user32.dll")]static extern bool SetProcessDPIAware();
  [STAThread]static void Main(string[] args){
   ConfigureDpi();
   if(args.Length>0&&new[]{"habitat","arttest","weather","seasons","delta","wide","nature","dock","skydemo","preview","endurance","life","gait","continuity","bench","fields","tour","ecology","sizes","test"}.Contains(args[0])){
-   var output=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"tests","output");
+   var output=Path.Combine(GamePaths.Directory,"tests","output");
    Directory.CreateDirectory(output);
    Directory.SetCurrentDirectory(output);
   }
@@ -293,6 +305,7 @@ partial class Strip:Form {
   }
   Application.Run(new Strip());
  }
+#endif
 }
 partial class World {
  public void Resize(int width,int height){

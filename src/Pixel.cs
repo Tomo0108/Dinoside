@@ -13,6 +13,7 @@ using System.Windows.Forms;
 // "dot" canvas with the dot fonts from assets, then scaled up by a whole number so the
 // UI has the same crisp pixels as the game itself.
 static class Dots {
+#if !MAC
  // Shared for the application lifetime. The shell also uses the native icon group.
  static readonly Lazy<Icon> footprint=new Lazy<Icon>(()=>new Icon(
   typeof(Dots).Assembly.GetManifestResourceStream("Dinoside.ico"),SystemInformation.IconSize));
@@ -28,12 +29,16 @@ static class Dots {
   new[]{"font-title.ttf","Melonano_Ver.1.0.ttf","Melonano|メロナーノ"},
   new[]{"font-caption.ttf","madoufmg.ttf","Madou Futo Maru Gothic|魔導太丸ゴシック"}
  };
+#else
+ public static object AppIcon=>null;
+#endif
  public static readonly Color
   Ink=C(0x1c2a24),Night=C(0x173a33),Pine=C(0x22513f),Teal=C(0x2f7d62),Leaf=C(0x8cc068),Mint=C(0xcfe6b8),
   Paper=C(0xf7f0da),Page=C(0xefe5c6),Sand=C(0xe3d5aa),Line=C(0xc9b88a),Muted=C(0x766d55),Gold=C(0xf2c14e),
   Amber=C(0xd9912f),Rust=C(0xc0563c),White=C(0xfffbef),Shade=C(0xb7a477);
  public static Color C(int rgb){return Color.FromArgb(rgb|unchecked((int)0xff000000));}
 
+#if !MAC
  // Preview tool only: use installed copies of the fonts instead of the embedded ones.
  internal static bool PreferInstalled=false;
  static void Load(){
@@ -74,6 +79,9 @@ static class Dots {
   return cache[key]=f;
  }
  // 12 dot Japanese and Latin text.
+#else
+ static Font Get(int which,int size)=>Font.Get(which,size);
+#endif
  public static Font Body{get{return Get(0,12);}}
  // 24 dot (double) Japanese headings.
  public static Font Heading{get{return Get(2,24);}}
@@ -83,7 +91,12 @@ static class Dots {
  public static Font Caption{get{return Get(4,16);}}
  // 24 dot Latin names and numbers.
  public static Font Latin{get{return Get(1,24);}}
+#if !MAC
  public static bool Loaded{get{Load();return fonts.Families.Length>0;}}
+#else
+ public static bool Loaded=>true;
+#endif
+
 }
 
 class Pix {
@@ -176,6 +189,9 @@ abstract class PixelForm:Form {
   Z=z;ClientSize=new Size(W*Z,H*Z);
   canvas=new Bitmap(W,H,PixelFormat.Format32bppArgb);
  }
+#if MAC
+ internal bool HeaderDrag(Point point)=>point.Y<Head*Z&&point.X<(W-CloseWidth)*Z;
+#endif
  protected const int Head=30;
  const int CloseWidth=32;
  protected abstract string CaptionText{get;}
@@ -223,20 +239,24 @@ abstract class PixelForm:Form {
   }
   Hit("windowClose",W-CloseWidth,0,CloseWidth,Head,()=>DialogResult=DialogResult.Cancel);
  }
+#if !MAC
  protected override void WndProc(ref Message m){
   base.WndProc(ref m);
   if(m.Msg!=0x84||m.Result!=(IntPtr)1)return; // WM_NCHITTEST, HTCLIENT
   var pt=PointToClient(new Point(unchecked((int)m.LParam.ToInt64())));
   if(pt.Y>=0&&pt.Y<Head*Z&&pt.X>=0&&pt.X<(W-CloseWidth)*Z)m.Result=(IntPtr)2;
  }
+#endif
  public void CheckHeader(){
   if(Size!=ClientSize||FormBorderStyle!=FormBorderStyle.None)throw new Exception("Duplicate frame");
+#if !MAC
   foreach(int x in new[]{20,W-16}){
    var pt=PointToScreen(new Point(x*Z,15*Z));
    var msg=Message.Create(Handle,0x84,IntPtr.Zero,(IntPtr)((pt.Y<<16)|(pt.X&65535)));
    WndProc(ref msg);
    if(msg.Result.ToInt32()!=(x==20?2:1))throw new Exception("Header hit test");
   }
+#endif
   var close=At(new Point(W-16,15));
   if(close==null||close.id!="windowClose")throw new Exception("No close button");
   close.click();
@@ -245,6 +265,7 @@ abstract class PixelForm:Form {
  protected abstract void Compose(Pix p);
  // Cuts the window corners into dot steps, like the clipped corners of the panels.
  protected void RoundCorners(){
+#if !MAC
   int[] inset={2,1};
   var shape=new Region(new Rectangle(0,0,W*Z,H*Z));
   for(int j=0;j<inset.Length;j++){
@@ -253,6 +274,8 @@ abstract class PixelForm:Form {
    shape.Exclude(new Rectangle(0,y1,a,Z));shape.Exclude(new Rectangle(W*Z-a,y1,a,Z));
   }
   var old=Region;Region=shape;if(old!=null)old.Dispose();
+#endif
+
  }
 
  // A stepped contour keeps the corners crisp at every integer zoom.

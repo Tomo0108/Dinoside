@@ -5,7 +5,7 @@ using System.Windows.Forms;
 using System.Globalization;
 using System.Collections.Generic;
 partial class World {
- static readonly string clockPath=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"clock.ini");
+ static readonly string clockPath=Path.Combine(GamePaths.Directory,"clock.ini");
  public TimeZoneInfo zone=Tokyo();
  public bool geological=true;
  static TimeZoneInfo Tokyo(){

@@ -530,7 +530,9 @@ class Journal:PixelForm {
  const int HeroX=224,HeroY=201-HeroH;
  const int NoteY=255,BoxY=291,TableY=BoxY+16,PeopleRows=3,PeopleH=16;
  public Journal(World state,Animal pickAnimal=null):base(CW,CH){
+#if !MAC
   ImeMode=ImeMode.NoControl;
+#endif
   selected=pickAnimal;world=state;catalog=world.Seen();
   found=catalog.Count;
   foreach(var d in catalog)groups[d]=world.Here(d);
