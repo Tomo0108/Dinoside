@@ -55,6 +55,16 @@ Dinoside は、デスクトップの端に置く Windows 用の放置型ドッ�
 
 64 ビット版 Windows と .NET Framework 4 系
 
+## 初回起動時の警告
+
+配布版の exe には署名がないため、初めて開くと「Windows によって PC が保護されました」と表示されます。「詳細情報」を押し、続けて「実行」を押すと起動します。
+
+<p align="center">
+  <img src="docs/assets/smartscreen.gif" width="480" alt="詳細情報を押してから実行を押す手順">
+</p>
+
+exe を右クリックして「プロパティ」を開き、「全般」タブの下にある「許可する」にチェックを入れて「OK」を押す方法もあります。
+
 ## ビルド
 
 ```bat
