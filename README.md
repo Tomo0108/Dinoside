@@ -7,7 +7,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/pixel/sunset-tag.png" width="720" alt="画面の端で、恐竜たちが暮らしている。">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/pixel/catch-dark.png">
+    <img src="docs/assets/pixel/catch-light.png" width="820" alt="画面の端で、恐竜たちが暮らしている。">
+  </picture>
 </p>
 
 <p align="center">
