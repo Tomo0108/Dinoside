@@ -1,0 +1,282 @@
+name: Optimize Dinoside documentation images
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/docs-webp.yml']
+permissions:
+  contents: write
+jobs:
+  webp:
+    if: github.repository == 'Tomo0108/Dinoside' && github.event.before == '0cec5e9da5dd40146504b5a1eff9fbb557d37d8f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Convert and validate documentation images and refresh release notes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq webp python3-pil
+          echo 'iVBORw0KGgoAAAANSUhEUgAAA0AAAABACAMAAAAEVeftAAAAD1BMVEVMaXF4NB0lOzX//On/znUOL3Q+AAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAetJREFUeJzt3EtugzAUQFEavP81V20EAQPm84iE4ZxBPpWhHeQKsGmapvMCNmqmtm4KNAKCUwP6ATYSEAQICAIEBAECggABQcBo+SeyI3iuv/lsAcFBAoIAAUGAgCBAQBAgIPhyQG3btvmrPd5bddu2I8f+argIAUFFATnqcCsCggABcV/p3/B19248Kt9mx68QEPeVrhNQd/3iGohapD6dPJLhmHEwpbGzBMRdpesGlK/ilFd1xis/VoGIe3/sx6dn+estAQ3H5WM3hSQgapRqDmh4HJp7nts+31dpPKzpPuilD//+gKbhrRIQNUr1BTS9zjl+BCqPh30Bfaao86A+z0uT2PMBdXtcjUhA1CjVHtCeI0k+1l1xnBnQ0qna3KlYaSF16blIQNQo1R3Q/GxcafvpoysgrhbQ+LRNQNxWqi2gv8elI8/+I5AZOL4b0NKCaCmg0phFAqJG6Y4BldeBpttaBeLsaezxdHX+07Vp7Pn3RQKiRunZAZmF4yYEBAHH/qV77r7stTvhpvcguAqiegKCS3+1ryMQNyYgCPDl8hAgIAgQEAQICAIEBAECggABQYCAIB7QW2RH8Cx9NgKC/QQEpwTUi+wOnuXTjYBgNwHBuQH1Z3XACgFBgIAgQEAQICAIEBC8TgjoF57Q+qs8/ZDzAAAAAElFTkSuQmCC' | base64 -d > docs/assets/pixel/mac-title.png
+          echo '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' | base64 -d > docs/assets/pixel/mac-storage.png
+          git rm docs/assets/pixel/mac-warning.png
+          for f in data/size-sources.tsv data/sizes.md docs/assets/desktop.gif docs/assets/download.png docs/assets/herd.gif docs/assets/icon.png docs/assets/journal.gif docs/assets/lineup.png docs/assets/logo-dark.png docs/assets/logo-light.png docs/assets/pixel/catch-dark.png docs/assets/pixel/catch-light.png docs/assets/pixel/controls.png docs/assets/pixel/divider.png docs/assets/pixel/download-arm64.png docs/assets/pixel/download-x64.png docs/assets/pixel/intro.png docs/assets/pixel/journal.png docs/assets/pixel/keys.png docs/assets/pixel/launch.gif docs/assets/pixel/life.png docs/assets/pixel/mac-choice.png docs/assets/pixel/mac-launch.png docs/assets/pixel/mac-storage.png docs/assets/pixel/mac-title.png docs/assets/pixel/platforms.png docs/assets/pixel/play.png docs/assets/pixel/reference-credits.png docs/assets/pixel/reference-fossils.png docs/assets/pixel/reference-note.png docs/assets/pixel/reference-sizes.png docs/assets/pixel/reference-sources.png docs/assets/pixel/scale.png docs/assets/pixel/species.png docs/assets/pixel/steps.png docs/assets/pixel/watch.png docs/assets/pixel/weather.png docs/assets/pixel/windows-title.png docs/assets/rain.gif; do
+            dest="${f%.*}.webp"
+            if [[ "$f" == *.gif ]]; then
+              gif2webp -m 6 -min_size "$f" -o "$dest"
+            else
+              cwebp -quiet -z 9 "$f" -o "$dest"
+            fi
+            git add -f "$dest"
+          done
+          cat > README.md <<'DOC'
+          <p align="center">
+            <img src="docs/assets/icon.webp" width="128" alt="Dinoside のアイコン"><br>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.webp">
+              <img src="docs/assets/logo-light.webp" width="432" alt="Dinoside">
+            </picture>
+          </p>
+          
+          <p align="center">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="docs/assets/pixel/catch-dark.webp">
+              <img src="docs/assets/pixel/catch-light.webp" width="820" alt="画面の端で、恐竜たちが暮らしている。">
+            </picture>
+          </p>
+          
+          <p align="center">
+            <a href="https://github.com/Tomo0108/Dinoside/releases/latest"><img src="docs/assets/pixel/platforms.webp" width="832" alt="Windows / macOS ・ C# ・ .NET Framework 4 / .NET 10（最新リリースへ）"></a>
+          </p>
+          
+          <p align="center">
+            <img src="docs/assets/desktop.webp" width="832" alt="画面上端の恐竜たちを眺めながらエディターで作業する様子">
+          </p>
+          
+          <p align="center">
+            <img src="docs/assets/pixel/intro.webp" width="832" alt="　Dinoside は、画面の端に置いて楽しむドット絵のゲームです。細長いウィンドウの中で、恐竜たちが思い思いに暮らしています。恐竜の世界を画面の上下左右、好きな場所に置いてみましょう。作業のあいまに、恐竜たちのようすをのぞいてみませんか？">
+          </p>
+          
+          <p align="center">
+            <a href="https://github.com/Tomo0108/Dinoside/releases/latest/download/Dinoside.exe"><img src="docs/assets/download.webp" width="520" alt="Windows 版をダウンロード"></a>
+            <br>
+            <a href="https://github.com/Tomo0108/Dinoside/releases/latest/download/Dinoside-macOS-arm64.zip"><img src="docs/assets/pixel/download-arm64.webp" width="520" alt="Mac 版をダウンロード（Apple シリコン）"></a>
+            <br>
+            <a href="https://github.com/Tomo0108/Dinoside/releases/latest/download/Dinoside-macOS-x64.zip"><img src="docs/assets/pixel/download-x64.webp" width="520" alt="Mac 版をダウンロード（Intel）"></a>
+          </p>
+          
+          <p align="center">
+            <img src="docs/assets/pixel/mac-choice.webp" width="832" alt="macOS 14 以降。Apple メニューの「この Mac について」で、チップが Apple M シリーズなら Apple シリコン版、プロセッサが Intel なら Intel 版を選びます。">
+          </p>
+          
+          <p align="center"><img src="docs/assets/pixel/divider.webp" width="832" alt=""></p>
+          
+          <p align="center">
+            <img src="docs/assets/pixel/watch.webp" width="832" alt="Dinoside の楽しみ方">
+          </p>
+          
+          <p align="center">
+            <img src="docs/assets/pixel/life.webp" width="832" alt="恐竜たちのくらしを見守ろう！　仲間と川を渡ったり、寄りそって眠ったり。ときには、狩りや争いが起こることもあります。卵がかえると、新しい世代のくらしが始まります。">
+          </p>
+          
+          <p align="center">
+            <img src="docs/assets/herd.webp" width="832" alt="浅瀬を渡るセントロサウルスの群れ">
+          </p>
+          
+          <p align="center">
+            <img src="docs/assets/pixel/weather.webp" width="832" alt="変わりゆく景色を楽しもう！　昼と夜が入れかわり、季節がめぐります。嵐や山火事、火山の噴火に出会ったり、夜空にオーロラが現れたりすることも。のんびり眺めたいときは、鑑賞設定で「穏やかに過ごす」を選びましょう。嵐や山火事、噴火、狩りが起こらなくなります。">
+          </p>
+          
+          <p align="center">
+            <img src="docs/assets/rain.webp" width="832" alt="嵐の中のティラノサウルスとトリケラトプス">
+          </p>
+          
+          <p align="center">
+            <img src="docs/assets/pixel/species.webp" width="832" alt="1,629 種の恐竜たちに出会おう！　化石の記録をもとに、同じ時代、近い場所にいた恐竜たちが集まります。次に現れるのは、どんな恐竜でしょうか？">
+          </p>
+          
+          <p align="center">
+            <img src="docs/assets/lineup.webp" width="832" alt="全長の比較。ヴェロキラプトル 1.8 m、アンキロサウルス 7 m、トリケラトプス 9 m、パラサウロロフス 11 m、ティラノサウルス 12 m、アラモサウルス 21 m">
+          </p>
+          
+          <p align="center">
+            <img src="docs/assets/pixel/scale.webp" width="832" alt="　全長をくらべた図です。ゲームでは見やすい大きさで登場します。">
+          </p>
+          
+          <p align="center">
+            <img src="docs/assets/pixel/journal.webp" width="832" alt="「観察手帳」を完成させよう！　出会った恐竜は「観察手帳」に記録されます。大きさや特徴を調べたり、成長や親子のつながりを確かめたりできます。">
+          </p>
+          
+          <p align="center">
+            <img src="docs/assets/journal.webp" width="832" alt="観察手帳のティラノサウルスのページ">
+          </p>
+          
+          <p align="center"><img src="docs/assets/pixel/divider.webp" width="832" alt=""></p>
+          
+          <p align="center">
+            <img src="docs/assets/pixel/play.webp" width="832" alt="遊び方">
+          </p>
+          
+          <p align="center">
+            <img src="docs/assets/pixel/windows-title.webp" width="832" alt="Windows 版（64 ビット、.NET Framework 4 系）">
+          </p>
+          
+          <p align="center">
+            <img src="docs/assets/pixel/steps.webp" width="832" alt="　01   書き込みができる好きなフォルダーに保存します。02   ファイルを開くと、画面の下に恐竜の世界が現れます。03   画面の上下左右、好きな場所へドラッグしましょう。">
+          </p>
+          
+          <p align="center"><img src="docs/assets/pixel/launch.webp" width="832" alt="初回起動時のメッセージ。Dinoside.exe には署名がないため、初回に Windows の警告が出る場合があります。「詳細情報」で Dinoside.exe を確認し、「実行」を選びます。"></p>
+          
+          <p align="center">
+            <img src="docs/assets/pixel/mac-title.webp" width="832" alt="Mac 版（macOS 14 以降）">
+          </p>
+          
+          <p align="center">
+            <a href="https://support.apple.com/ja-jp/102445"><img src="docs/assets/pixel/mac-launch.webp" width="832" alt="ZIP を展開して Dinoside.app をアプリケーションに移し、開きます。Apple 未公証のため開けない場合は、配布元とファイルを確認し、信頼できるときだけ「システム設定」→「プライバシーとセキュリティ」→「このまま開く」を選びます。"></a>
+          </p>
+          
+          <p align="center">
+            <img src="docs/assets/pixel/mac-storage.webp" width="832" alt="セーブデータや設定は ~/Library/Application Support/Dinoside/、写真はその中の photos に保存します。">
+          </p>
+          
+          <p align="center"><img src="docs/assets/pixel/divider.webp" width="832" alt=""></p>
+          
+          <p align="center">
+            <img src="docs/assets/pixel/controls.webp" width="832" alt="操作">
+          </p>
+          
+          <p align="center">
+            <img src="docs/assets/pixel/keys.webp" width="832" alt="何もしなくてもゲームは進みます。キー操作の前にゲームのウィンドウをクリック。↑↓←→・ドラッグ・置く場所を変える。ホイール・ウィンドウの幅や高さを変える。J・ダブルクリック・観察手帳を開く。T・右クリック・鑑賞設定を開く。N・次の時代と場所へ行く。S・写真を撮る。Space・止める・もう一度動かす。Esc・ゲームを終わる">
+          </p>
+          
+          <p align="center"><img src="docs/assets/pixel/divider.webp" width="832" alt=""></p>
+          
+          <p align="center">
+            <img src="docs/assets/pixel/reference-credits.webp" width="832" alt="データとクレジット">
+          </p>
+          
+          <p align="center">
+            <a href="https://paleobiodb.org/"><img src="docs/assets/pixel/reference-fossils.webp" width="832" alt="化石の記録と分類    /    Paleobiology Database"></a>
+          </p>
+          
+          <p align="center">
+            <a href="data/size-sources.tsv"><img src="docs/assets/pixel/reference-sources.webp" width="832" alt="全長と体重    /    論文・博物館資料など、種ごとの出典"></a>
+          </p>
+          
+          <p align="center">
+            <a href="data/sizes.md"><img src="docs/assets/pixel/reference-sizes.webp" width="832" alt="全長と体重    /    資料のない種について"></a>
+          </p>
+          
+          <p align="center">
+            <img src="docs/assets/pixel/reference-note.webp" width="832" alt="使用フォントx12y12pxMaruMinya、x14y24pxHeadUpDaisy（hicc）、EnkaDotGothic24、Melonano、魔導太丸ゴシック景色や恐竜の色、行動には、ゲームのための創作がふくまれています。">
+          </p>
+          DOC
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          <p align="center">
+            <img src="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/icon.webp" width="128" alt="Dinoside のアイコン"><br>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/logo-dark.webp">
+              <img src="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/logo-light.webp" width="432" alt="Dinoside">
+            </picture>
+          </p>
+          
+          <p align="center">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/pixel/catch-dark.webp">
+              <img src="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/pixel/catch-light.webp" width="820" alt="画面の端で、恐竜たちが暮らしている。">
+            </picture>
+          </p>
+          
+          <p align="center">
+            <img src="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/desktop.webp" width="832" alt="画面上端の恐竜たちを眺めながらエディターで作業する様子">
+          </p>
+          
+          <p align="center">
+            <img src="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/pixel/intro.webp" width="832" alt="　Dinoside は、画面の端に置いて楽しむドット絵のゲームです。細長いウィンドウの中で、恐竜たちが思い思いに暮らしています。恐竜の世界を画面の上下左右、好きな場所に置いてみましょう。作業のあいまに、恐竜たちのようすをのぞいてみませんか？">
+          </p>
+          
+          <p align="center">
+            <a href="https://github.com/Tomo0108/Dinoside/releases/download/v0.1.0/Dinoside.exe"><img src="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/download.webp" width="520" alt="Windows 版をダウンロード"></a>
+            <br>
+            <a href="https://github.com/Tomo0108/Dinoside/releases/download/v0.1.0/Dinoside-macOS-arm64.zip"><img src="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/pixel/download-arm64.webp" width="520" alt="Mac 版をダウンロード（Apple シリコン）"></a>
+            <br>
+            <a href="https://github.com/Tomo0108/Dinoside/releases/download/v0.1.0/Dinoside-macOS-x64.zip"><img src="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/pixel/download-x64.webp" width="520" alt="Mac 版をダウンロード（Intel）"></a>
+          </p>
+          
+          <p align="center">
+            <img src="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/pixel/mac-choice.webp" width="832" alt="macOS 14 以降。Apple メニューの「この Mac について」で、チップが Apple M シリーズなら Apple シリコン版、プロセッサが Intel なら Intel 版を選びます。">
+          </p>
+          
+          <p align="center"><img src="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/pixel/divider.webp" width="832" alt=""></p>
+          
+          <p align="center">
+            <img src="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/pixel/play.webp" width="832" alt="遊び方">
+          </p>
+          
+          <p align="center">
+            <img src="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/pixel/windows-title.webp" width="832" alt="Windows 版（64 ビット、.NET Framework 4 系）">
+          </p>
+          
+          <p align="center">
+            <img src="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/pixel/steps.webp" width="832" alt="　01   書き込みができる好きなフォルダーに保存します。02   ファイルを開くと、画面の下に恐竜の世界が現れます。03   画面の上下左右、好きな場所へドラッグしましょう。">
+          </p>
+          
+          <p align="center"><img src="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/pixel/launch.webp" width="832" alt="初回起動時のメッセージ。Dinoside.exe には署名がないため、初回に Windows の警告が出る場合があります。「詳細情報」で Dinoside.exe を確認し、「実行」を選びます。"></p>
+          
+          <p align="center">
+            <img src="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/pixel/mac-title.webp" width="832" alt="Mac 版（macOS 14 以降）">
+          </p>
+          
+          <p align="center">
+            <a href="https://support.apple.com/ja-jp/102445"><img src="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/pixel/mac-launch.webp" width="832" alt="ZIP を展開して Dinoside.app をアプリケーションに移し、開きます。Apple 未公証のため開けない場合は、配布元とファイルを確認し、信頼できるときだけ「システム設定」→「プライバシーとセキュリティ」→「このまま開く」を選びます。"></a>
+          </p>
+          
+          <p align="center">
+            <img src="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/pixel/mac-storage.webp" width="832" alt="セーブデータや設定は ~/Library/Application Support/Dinoside/、写真はその中の photos に保存します。">
+          </p>
+          
+          <p align="center"><img src="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/pixel/divider.webp" width="832" alt=""></p>
+          
+          <p align="center">
+            <img src="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/pixel/controls.webp" width="832" alt="操作">
+          </p>
+          
+          <p align="center">
+            <img src="https://raw.githubusercontent.com/Tomo0108/Dinoside/DOCSHA/docs/assets/pixel/keys.webp" width="832" alt="何もしなくてもゲームは進みます。キー操作の前にゲームのウィンドウをクリック。↑↓←→・ドラッグ・置く場所を変える。ホイール・ウィンドウの幅や高さを変える。J・ダブルクリック・観察手帳を開く。T・右クリック・鑑賞設定を開く。N・次の時代と場所へ行く。S・写真を撮る。Space・止める・もう一度動かす。Esc・ゲームを終わる">
+          </p>
+          NOTES
+          /usr/bin/python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          import re, os
+          refs=set(re.findall(r'docs/assets/[\w/-]+\.webp',Path('README.md').read_text()))
+          assert len(refs)==39
+          assert set(re.findall(r'docs/assets/[\w/-]+\.webp',(Path(os.environ['RUNNER_TEMP'])/'notes.md').read_text())) <= refs
+          def duration(im):
+              total=0
+              for i in range(im.n_frames):
+                  im.seek(i)
+                  im.load()
+                  total+=im.info.get('duration',0)
+              return total
+          for img in refs:
+              p=Path(img)
+              src=p.with_suffix('.png')
+              if not src.exists(): src=p.with_suffix('.gif')
+              a,b=Image.open(src),Image.open(p)
+              assert a.size==b.size,img
+              if getattr(a,'is_animated',False):
+                  assert b.is_animated and duration(a)==duration(b),img
+                  print(img,a.n_frames,b.n_frames)
+              else:
+                  assert a.convert('RGBA').tobytes()==b.convert('RGBA').tobytes() or all(i==j or (i[3]==j[3]==0) for i,j in zip(a.convert('RGBA').getdata(),b.convert('RGBA').getdata())),img
+          assert sum(Path(i).stat().st_size for i in refs)<7100000
+          PY
+          git add README.md docs/assets/pixel/mac-{title,storage}.png
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Use lossless WebP artwork, align platform headers and shorten Mac instructions'
+          git push origin HEAD:main
+          sed -i "s/DOCSHA/$(git rev-parse HEAD)/g" "$RUNNER_TEMP/notes.md"
+          gh release edit v0.1.0 --notes-file "$RUNNER_TEMP/notes.md"
