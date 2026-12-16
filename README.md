@@ -1,8 +1,5 @@
 <p align="center">
-  <img src="docs/assets/icon.png" width="128" alt="Dinoside のアイコン">
-</p>
-
-<p align="center">
+  <img src="docs/assets/icon.png" width="128" alt="Dinoside のアイコン"><br>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.png">
     <img src="docs/assets/logo-light.png" width="432" alt="Dinoside">
@@ -10,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/pixel/tag.png" width="600" alt="画面の端で、恐竜たちが暮らしている。">
+  <img src="docs/assets/pixel/sunset-tag.png" width="720" alt="画面の端で、恐竜たちが暮らしている。">
 </p>
 
 <p align="center">
@@ -81,7 +78,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Tomo0108/Dinoside/releases/latest/download/Dinoside.exe"><img src="docs/assets/pixel/get.png" width="520" alt="Dinoside.exe をダウンロード"></a>
+  <a href="https://github.com/Tomo0108/Dinoside/releases/latest/download/Dinoside.exe"><img src="docs/assets/download.png" width="520" alt="Windows 版をダウンロード"></a>
 </p>
 
 <p align="center">
@@ -103,21 +100,21 @@
 <p align="center"><img src="docs/assets/pixel/divider.png" width="832" alt=""></p>
 
 <p align="center">
-  <img src="docs/assets/pixel/credits.png" width="832" alt="データとクレジット">
+  <img src="docs/assets/pixel/reference-credits.png" width="832" alt="データとクレジット">
 </p>
 
 <p align="center">
-  <a href="https://paleobiodb.org/"><img src="docs/assets/pixel/fossils.png" width="832" alt="化石の記録と分類    /    Paleobiology Database"></a>
+  <a href="https://paleobiodb.org/"><img src="docs/assets/pixel/reference-fossils.png" width="832" alt="化石の記録と分類    /    Paleobiology Database"></a>
 </p>
 
 <p align="center">
-  <a href="data/size-sources.tsv"><img src="docs/assets/pixel/sources.png" width="832" alt="全長と体重    /    論文・博物館資料など、種ごとの出典"></a>
+  <a href="data/size-sources.tsv"><img src="docs/assets/pixel/reference-sources.png" width="832" alt="全長と体重    /    論文・博物館資料など、種ごとの出典"></a>
 </p>
 
 <p align="center">
-  <a href="data/sizes.md"><img src="docs/assets/pixel/sizes.png" width="832" alt="全長と体重    /    資料のない種について"></a>
+  <a href="data/sizes.md"><img src="docs/assets/pixel/reference-sizes.png" width="832" alt="全長と体重    /    資料のない種について"></a>
 </p>
 
 <p align="center">
-  <img src="docs/assets/pixel/note.png" width="832" alt="使用フォントx12y12pxMaruMinya、x14y24pxHeadUpDaisy（hicc）、EnkaDotGothic24、Melonano、魔導太丸ゴシック景色や恐竜の色、行動には、ゲームのための創作がふくまれています。">
+  <img src="docs/assets/pixel/reference-note.png" width="832" alt="使用フォントx12y12pxMaruMinya、x14y24pxHeadUpDaisy（hicc）、EnkaDotGothic24、Melonano、魔導太丸ゴシック景色や恐竜の色、行動には、ゲームのための創作がふくまれています。">
 </p>
