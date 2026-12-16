@@ -11,6 +11,8 @@ partial class World {
  public int[] odds=(int[])standardOdds.Clone();
  bool Chance(Event kind){return R()*100<odds[(int)kind];}
  bool MeteorEnabled(int seed){return Rand(seed+211)*100<odds[(int)Event.Stars];}
+ // Scenes that can be chosen: land, sea, nest, volcano, ford, jungle, polar night, estuary.
+ public const int SceneCount=8;
  public int focus=-1,rate=1;
  public bool calm,eco,alwaysOnTop;
  public static readonly double[] speeds={.5,1,1.5,2};
@@ -24,7 +26,7 @@ partial class World {
   geological=lines[1]=="Ma";
   if(lines.Length<7)return;
   int n;
-  if(int.TryParse(lines[2],out n)&&n>=-1&&n<=5)focus=n;
+  if(int.TryParse(lines[2],out n)&&n>=-1&&n<SceneCount)focus=n;
   if(int.TryParse(lines[3],out n)&&n>=0&&n<speeds.Length)rate=n;
   // Files written before version 2 always had "always on top" on; it is now off unless chosen again.
   calm=lines[4]=="1";eco=lines[5]=="1";alwaysOnTop=lines.Length>=8&&lines[6]!="0";
@@ -42,10 +44,14 @@ partial class World {
   if(File.Exists(path))File.Replace(tmp,path,null);else File.Move(tmp,path);
  }
  public int Current{get{return jungle?5:episode;}}
+ // Saves keep Current; the polar night and the estuary are stored there as ordinary land.
+ public bool Shows(int id){
+  return id==6?episode==0&&!jungle&&tundra!=null&&dayOffset>0:id==7?Delta:Current==id;
+ }
  public bool Resident{get{return (focus==0&&episode==0)||(focus==5&&jungle);}}
  public void LoadClock(bool restored){
   ReadSettings(clockPath);
-  if(!restored&&focus>=0&&Current!=focus)Choose(focus);
+  if(!restored&&focus>=0&&!Shows(focus))Choose(focus);
   ApplyOptions();
  }
  bool instantStart;
@@ -83,7 +89,31 @@ partial class World {
   }
  }
  static void SaveError(Form owner){
-  MessageBox.Show(owner,"このフォルダには設定を保存できません。今回は選択した設定で表示します。","Dinoside");
+  MessageBox.Show(owner,"このフォルダーには、設定を保存できませんでした。\n今回だけ、選んだ設定で表示します。","Dinoside");
+ }
+ // Pick every scene in the dialog, then let it repeat, save and reload.
+ static void CheckChoices(){
+  string path=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString("N")+".ini");
+  try{
+   foreach(var size in new[]{new Size(960,148),new Size(210,650)})for(int id=0;id<SceneCount;id++){
+    var s=new World(size.Width,size.Height,90+id);
+    if(id==0)s.Choose(1);
+    using(var form=new ViewerOptions(s)){form.ChooseFocus(id);form.Apply(s);}
+    if(s.focus!=id||!s.Shows(id))throw new Exception("Scene choice "+id);
+    int repeats=0;double before=0;
+    for(int i=0;i<4500;i++){
+     s.Step(.1);
+     if(s.elapsed<before)repeats++;
+     before=s.elapsed;
+     if(!s.Shows(id))throw new Exception("Scene left "+id);
+    }
+    s.Frame();
+    if(s.Resident!=(repeats==0))throw new Exception("Scene repeat "+id);
+    s.WriteSettings(path);
+    var copy=Decode(s.Encode());copy.ReadSettings(path);
+    if(copy.focus!=id||!copy.Shows(id))throw new Exception("Scene reload "+id);
+   }
+  }finally{if(File.Exists(path))File.Delete(path);}
  }
  public void CheckSettings(){
   using(var form=new ViewerOptions(this)){
@@ -91,10 +121,12 @@ partial class World {
    form.Shown+=(sender,args)=>{
     using(var shot=form.Render())shot.Save("options.png");
     form.CheckEvents();
+    form.CheckScenes();
     form.CheckHeader();
    };
    form.ShowDialog();
   }
+  CheckChoices();
   string path=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString("N")+".ini");
   try{
    var check=new World(210,650,81);
@@ -115,13 +147,27 @@ partial class World {
  }
 }
 class ViewerOptions:PixelForm {
- static readonly string[] scenes={"おまかせで巡る","同じ陸地で暮らしを追う","首長竜の海","マイアサウラの巣","火山の噴火","浅瀬を渡る群れ","ジャングル"};
- static readonly string[] rates={"0.5×","1×","1.5×","2×"};
+ // Listed in the order of the number keys. focus is the value kept in clock.ini; -1 tours every scene.
+ class Scenery {public int focus;public string name,note;}
+ static readonly Scenery[] scenes={
+  new Scenery{focus=-1,name="おまかせで旅する",note="いろいろな時代と場所を、順番にめぐります。\n次はどんな恐竜に会えるでしょうか？"},
+  new Scenery{focus=0,name="ひとつの陸地を見守る",note="同じ陸地にとどまって、\n親から子へと続くくらしを見守りましょう。"},
+  new Scenery{focus=1,name="首長竜の泳ぐ海",note="魚の群れが行きかう海です。\n首長竜がゆったりと泳ぐすがたをながめましょう。"},
+  new Scenery{focus=2,name="マイアサウラの巣",note="マイアサウラの親子がくらす巣です。\nそっとのぞいてみましょう。"},
+  new Scenery{focus=3,name="噴火する火山",note="火山が噴火します！　恐竜たちは逃げられるでしょうか？\n選ぶと「穏やかに過ごす」はオフになります。"},
+  new Scenery{focus=4,name="浅瀬を渡る群れ",note="トリケラトプスやセントロサウルスなどの群れが、\n水しぶきをあげて浅瀬を渡ります。"},
+  new Scenery{focus=6,name="オーロラの極地",note="北の果ての、長い夜です。\n空にかがやくオーロラを見上げてみましょう。"},
+  new Scenery{focus=7,name="スピノサウルスの河口",note="スピノサウルスやバリオニクスのなかまが、\n川に入って魚をねらいます。"},
+  new Scenery{focus=5,name="緑ゆたかなジャングル",note="木々が空をおおう、深い森です。\nしげみの中のくらしを見守りましょう。"}
+ };
+ static readonly string[] rates={"0.5倍","1倍","1.5倍","2倍"};
  readonly List<TimeZoneInfo> zones=TimeZoneInfo.GetSystemTimeZones().ToList();
  readonly bool failed;
  int choice,speed,zone,zoneTop;
  bool calm,economy,pinned,geological,picking;
- const int CW=400,CH=366,ZoneRows=14,ZoneH=14,ZoneX=12,ZoneY=74,ZoneW=376;
+ // Layout, in dots.
+ const int CW=440,CH=366,SceneY=57,SceneH=18,SideX=236,SideW=186,TalkY=280,TalkH=42;
+ const int ZoneRows=14,ZoneH=14,ZoneX=12,ZoneY=74,ZoneW=416;
 
  readonly Strip strip;
  public int Pixels;
@@ -133,7 +179,17 @@ class ViewerOptions:PixelForm {
  bool editing;
  int[] chances;
  static readonly string[] events={"山火事","嵐","火山の噴火","狩り","争い","群れの移動","流れ星","仲間の呼び合い","風"};
- static readonly string[] triggers={"陸上の天候抽選","陸上の天候抽選","おまかせの火山候補時","肉食の行動選択時","31秒ごとの候補時","26秒ごとの候補時","夜の17秒ごとの候補時","33秒ごとの候補時","9秒ごと（嵐を除く）"};
+ static readonly string[] eventNotes={
+  "草木の多い陸地で、天気が変わるときに起こります。\n嵐とあわせて100%まで増やせます。",
+  "陸地で、天気が変わるときにやってきます。\n山火事とあわせて100%まで増やせます。",
+  "「おまかせで旅する」のとちゅうで、\n火山の噴火に出会う確率です。",
+  "肉食の恐竜が、狩りに出る確率です。\nおなかがすいているほど、出かけやすくなります。",
+  "植物食の恐竜どうしが、力をくらべます。\n31秒ごとに、起こるかどうかが決まります。",
+  "仲間と連れだって歩きます。\n26秒ごとに、起こるかどうかが決まります。",
+  "夜空に星が流れます。\n17秒ごとに、起こるかどうかが決まります。",
+  "近くの仲間と、鳴き声をかわします。\n33秒ごとに、起こるかどうかが決まります。",
+  "風がふいて、草木がゆれます。\n9秒ごとに決まり、嵐のときはいつでもふきます。"
+ };
  void ChangeChance(int i,int delta){
   int max=i<2?100-chances[1-i]:100;
   chances[i]=Math.Max(0,Math.Min(max,chances[i]+delta));
@@ -145,95 +201,160 @@ class ViewerOptions:PixelForm {
   ChangeChance(0,-200);if(chances[0]!=0)throw new Exception("fire off");
   editing=false;
  }
- void EventEditor(Pix p){
-  Caption(p,"出来事の発生率",12,39);
-  p.Right("条件を満たしたときの抽選確率",388,39,Dots.Body,Dots.Muted);
-  for(int i=0;i<events.Length;i++){
-   int k=i,y=56+26*i;
-   p.Fill(12,y,376,25,i%2==0?Dots.Page:Dots.Paper);
-   p.Text(events[i],17,y+7,Dots.Body,i<5?Dots.Rust:Dots.Pine);
-   p.Text(triggers[i],119,y+7,Dots.Body,Dots.Muted);
-   Button(p,"minus"+i,291,y+3,22,20,"−",false,()=>ChangeChance(k,-1),chances[k]>0);
-   Button(p,"plus"+i,365,y+3,22,20,"+",false,()=>ChangeChance(k,1),chances[k]<(i<2?100-chances[1-i]:100));
-   p.Center(chances[i]+"%",313,52,y+6,Dots.Body,Dots.Ink);
-   p.Fill(317,y+20,44,3,Dots.Sand);
-   p.Fill(317,y+20,chances[i]*44/100,3,i<5?Dots.Rust:Dots.Teal);
-   Hit("rate"+i,313,y,52,25,()=>ChangeChance(k,(int)Math.Round((Mouse.X-317)*100/43.0)-chances[k]),
-    step=>ChangeChance(k,-step*5));
+ // Every scene can be picked, and no line runs out of the message window.
+ public void CheckScenes(){
+  if(!scenes.Select(s=>s.focus).OrderBy(n=>n).SequenceEqual(Enumerable.Range(-1,World.SceneCount+1)))throw new Exception("Scene list");
+  using(var bitmap=new Bitmap(1,1))using(var graphics=Graphics.FromImage(bitmap)){
+   var p=new Pix(graphics);
+   foreach(var note in scenes.Select(s=>s.note).Concat(eventNotes).Concat(tips.Values)){
+    var lines=note.Split('\n');
+    if(lines.Length>2||lines.Any(z=>p.Measure(z,Dots.Body)>CW-40))throw new Exception("Message too long "+note);
+   }
   }
-  p.Text("数字の上でホイール操作もできます",12,293,Dots.Body,Dots.Muted);
-  p.Text(calm?"穏やか中は災害・狩り・争いを休止":"山火事と嵐は合計100%まで。残りは晴天",12,310,Dots.Body,Dots.Pine);
-  Button(p,"resetOdds",12,338,88,22,"初期値に戻す",false,()=>chances=(int[])World.standardOdds.Clone());
-  Button(p,"back",228,338,76,22,"戻る",false,()=>editing=false);
-  Button(p,"commit",312,338,76,22,"保存",true,Save);
  }
+ // ---- message window ----
+ static readonly Dictionary<string,string> tips=new Dictionary<string,string>{
+  {"speed","時間の進む速さを選びましょう。\nゆっくりながめることも、先を急ぐこともできます。"},
+  {"calm","嵐や山火事、噴火、狩り、争いが起こらなくなります。\nのんびりながめたいときにおすすめです。"},
+  {"eco","動きを1秒に12コマまでおさえて、\nパソコンの電力を節約します。"},
+  {"pin","ほかのウィンドウよりも手前に表示します。\n恐竜たちが、いつでも見えるようになります。"},
+  {"age","オンにすると「150 Ma」、\nオフにすると「紀元前15000万年」のように表示します。"},
+  {"size","恐竜たちの窓の大きさを変えます。\n窓の内側の端を、ドラッグして変えることもできます。"},
+  {"autoSize","画面にあわせて、\nちょうどいい大きさにします。"},
+  {"zone","時計に表示する地域を選びましょう。"},
+  {"events","嵐や狩り、流れ星などの起こりやすさを、\nひとつずつ変えられます。"},
+  {"resetOdds","出来事の起こりやすさを、\nすべて最初の数字にもどします。"},
+  {"back","鑑賞設定にもどります。\n変えた数字は、「決定」を選ぶと保存されます。"},
+  {"cancel","何も変えずに、\n恐竜たちの世界へもどります。"},
+  {"save","この設定を保存して、\n恐竜たちの世界へもどります。"},
+  {"odds","見たい出来事の起こりやすさを変えましょう。\nバーの上でクリックしたり、ホイールを回したりもできます。"},
+  {"oddsCalm","「穏やかに過ごす」がオンのあいだは、\n山火事、嵐、噴火、狩り、争いは起こりません。"}
+ };
+ static int Suffix(string id,string prefix){
+  int n;
+  return id!=null&&id.StartsWith(prefix)&&int.TryParse(id.Substring(prefix.Length),out n)?n:-1;
+ }
+ // Explains whatever is under the pointer, otherwise the chosen scene.
+ string Message(){
+  string id=Hover,tip;
+  if(editing){
+   foreach(var prefix in new[]{"minus","plus","rate"}){int i=Suffix(id,prefix);if(i>=0)return eventNotes[i];}
+   if(id!=null&&tips.TryGetValue(id,out tip))return tip;
+   return tips[calm?"oddsCalm":"odds"];
+  }
+  int scene=Suffix(id,"scene");
+  if(scene>=0)return scenes[scene].note;
+  if(Suffix(id,"speed")>=0)return tips["speed"];
+  if(id=="less"||id=="more")return tips["size"];
+  if(id!=null&&tips.TryGetValue(id,out tip))return tip;
+  return scenes[choice].note;
+ }
+ void Talk(Pix p){
+  MeasurePanel(p,8,TalkY,CW-16,TalkH,Dots.Night);
+  MeasurePanel(p,9,TalkY+1,CW-18,TalkH-2,Dots.Leaf);
+  MeasurePanel(p,11,TalkY+3,CW-22,TalkH-6,Dots.White);
+  var lines=Message().Split('\n');
+  for(int i=0;i<lines.Length;i++)p.Text(lines[i],20,TalkY+7+i*15,Dots.Body,Dots.Ink);
+ }
+ static void Panel(Pix p,int x,int y,int w,int h){
+  MeasurePanel(p,x,y,w,h,Dots.Line);
+  MeasurePanel(p,x+1,y+1,w-2,h-2,Dots.White);
+ }
+ void Footer(Pix p){
+  p.HLine(0,330,CW,Dots.Line);p.Fill(0,331,CW,CH-331,Dots.Sand);
+  Button(p,"save",CW-88,338,76,22,"決定",true,Save);
+ }
+ void EventEditor(Pix p){
+  Panel(p,8,36,CW-16,238);
+  Caption(p,"出来事の起こりやすさ",18,42);
+  for(int i=0;i<events.Length;i++){
+   int k=i,y=58+23*i;
+   bool over=Hovered("rate"+i)||Hovered("minus"+i)||Hovered("plus"+i);
+   if(over)p.Fill(14,y,CW-28,23,Dots.Page);
+   if(i>0)p.HLine(18,y,CW-36,Dots.Page);
+   if(over)p.Pattern(cursor,18,y+8,Dots.Teal,Dots.Teal);
+   p.Text(events[i],28,y+6,Dots.Body,i<5?Dots.Rust:Dots.Pine);
+   Button(p,"minus"+i,130,y+2,22,20,"−",false,()=>ChangeChance(k,-1),chances[k]>0);
+   p.Box(160,y+8,202,8,Dots.Sand,Dots.Ink);
+   p.Fill(161,y+9,chances[i]*2,6,i<5?Dots.Rust:Dots.Teal);
+   Hit("rate"+i,158,y,206,23,()=>ChangeChance(k,(int)Math.Round((Mouse.X-161)/2.0)-chances[k]),
+    step=>ChangeChance(k,-step*5));
+   Button(p,"plus"+i,368,y+2,22,20,"+",false,()=>ChangeChance(k,1),chances[k]<(i<2?100-chances[1-i]:100));
+   p.Right(chances[i]+"%",421,y+6,Dots.Body,Dots.Ink);
+  }
+  Talk(p);
+  Footer(p);
+  Button(p,"resetOdds",12,338,106,22,"最初にもどす",false,()=>chances=(int[])World.standardOdds.Clone());
+  Button(p,"back",CW-172,338,76,22,"もどる",false,()=>editing=false);
+ }
+ static readonly string[] cursor={"##   ","#### ","#####","#### ","##   "};
  public ViewerOptions(World world,Strip owner=null):base(CW,CH){
   strip=owner;Pixels=owner==null?0:strip.SelectedSize;
   Text="Dinoside  ·  鑑賞設定";
+  RoundCorners();
   failed=world.saveFailed;chances=(int[])world.odds.Clone();
-  choice=world.focus+1;speed=world.rate;
+  choice=Math.Max(0,Array.FindIndex(scenes,s=>s.focus==world.focus));speed=world.rate;
   calm=world.calm;economy=world.eco;pinned=world.alwaysOnTop;geological=world.geological;
   zone=Math.Max(0,zones.FindIndex(z=>z.Id==world.zone.Id));
  }
- void Choose(int i){choice=i;if(choice==4)calm=false;}
- void Calm(){calm=!calm;if(calm&&choice==4)choice=0;}
+ // The volcano and the quiet mode exclude each other.
+ void Choose(int i){choice=i;if(scenes[i].focus==3)calm=false;}
+ public void ChooseFocus(int focus){Choose(Array.FindIndex(scenes,s=>s.focus==focus));}
+ void Calm(){calm=!calm;if(calm&&scenes[choice].focus==3)choice=0;}
  void Save(){DialogResult=DialogResult.OK;}
  void OpenZones(){picking=true;zoneTop=Math.Max(0,Math.Min(zone-ZoneRows/2,zones.Count-ZoneRows));}
  void PickZone(int i){zone=Math.Max(0,Math.Min(zones.Count-1,i));if(zone<zoneTop)zoneTop=zone;if(zone>=zoneTop+ZoneRows)zoneTop=zone-ZoneRows+1;}
 
  protected override string CaptionText{get{return "鑑賞設定";}}
- protected override string HeaderInfo{get{return failed?"自動保存に失敗しました":"";}}
+ protected override string HeaderInfo{get{return failed?"自動保存ができませんでした":"";}}
  protected override void Compose(Pix p){
+  p.Fill(0,Head,CW,CH-Head,Dots.Page);
   if(editing){EventEditor(p);return;}
-  // Scene.
-  Caption(p,"繰り返す場面",12,38);
+  // Scene. The key caps also work in the game window.
+  Panel(p,8,36,212,188);
+  Caption(p,"どの場面をながめる？",18,42);
   for(int i=0;i<scenes.Length;i++){
-   int y=51+i*17;string id="scene"+i;int k=i;
-   bool on=i==choice,over=Hovered(id),off=i==4&&calm;
-   if(on)p.Box(12,y,184,17,Dots.Mint,Dots.Ink);else if(over)p.Fill(12,y,184,17,Dots.Page);
-   p.Box(17,y+4,9,9,Dots.White,Dots.Ink);
-   if(on)p.Fill(19,y+6,5,5,Dots.Teal);
-   p.Text(scenes[i],31,y+3,Dots.Body,off?Dots.Shade:Dots.Ink);
-   if(off)p.Right("穏やか中",192,y+3,Dots.Body,Dots.Shade);
-   Hit(id,12,y,184,17,()=>Choose(k));
+   int y=SceneY+i*SceneH,k=i;string id="scene"+i;
+   bool on=i==choice,off=scenes[i].focus==3&&calm;
+   if(on){
+    p.Raised(14,y,200,SceneH,Dots.Pine,Dots.Night,Dots.Teal,Dots.Night);
+    p.Pattern(cursor,20,y+6,Dots.Gold,Dots.Gold);
+   }else if(Hovered(id))p.Fill(14,y,200,SceneH,Dots.Page);
+   p.Text(scenes[i].name,31,y+3,Dots.Body,on?Dots.White:off?Dots.Shade:Dots.Ink);
+   if(i>0)Key(p,i.ToString(),195,y+2);
+   Hit(id,14,y,200,SceneH,()=>Choose(k));
   }
-  Caption(p,"再生速度",12,173);
-  Segments(p,"speed",12,188,184,17,rates,speed,i=>speed=i);
   // Display.
-  p.VLine(204,40,160,Dots.Sand);
-  Caption(p,"表示",214,38);
-  Switch(p,"calm",216,56,170,"穏やかに過ごす","狩り・嵐・噴火を休止",calm,Calm);
-  Switch(p,"eco",216,88,170,"省電力表示","毎秒12枚で描画",economy,()=>economy=!economy);
-  Switch(p,"pin",216,120,170,"常に手前に表示","他のウィンドウより上",pinned,()=>pinned=!pinned);
-  Switch(p,"age",216,152,170,"地質年代で表示",geological?"150 Ma":"紀元前15000万年",geological,()=>geological=!geological);
+  Panel(p,226,36,206,188);
+  Caption(p,"時間の速さ",SideX,42);
+  Segments(p,"speed",SideX,57,SideW,18,rates,speed,i=>speed=i);
+  Caption(p,"見えかた",SideX,82);
+  Switch(p,"calm",SideX+2,99,SideW-4,"穏やかに過ごす",null,calm,Calm);
+  Switch(p,"eco",SideX+2,117,SideW-4,"電力を節約する",null,economy,()=>economy=!economy);
+  Switch(p,"pin",SideX+2,135,SideW-4,"いつも手前に表示する",null,pinned,()=>pinned=!pinned);
+  Switch(p,"age",SideX+2,153,SideW-4,"地質年代で表示する",null,geological,()=>geological=!geological);
+  Caption(p,strip!=null&&strip.VerticalBand?"窓の幅":"窓の高さ",SideX,177);
+  Button(p,"less",SideX,193,25,21,"−",false,()=>SizeBy(-8));
+  p.Center(ShownPixels+" px",SideX+26,62,198,Dots.Body,Dots.Ink);
+  Button(p,"more",SideX+89,193,25,21,"+",false,()=>SizeBy(8));
+  Button(p,"autoSize",SideX+SideW-64,193,64,21,"おまかせ",Pixels==0,()=>Pixels=0);
   // Time zone.
-  p.HLine(12,208,376,Dots.Sand);
-  Caption(p,"時計のタイムゾーン",12,214);
   bool zo=Hovered("zone");
-  p.Sunken(12,230,376,18,zo?Dots.Paper:Dots.White,Dots.Ink);
-  p.Text(p.Fit(zones.Count>0?zones[zone].DisplayName:"",350,Dots.Body),17,233,Dots.Body,Dots.Ink);
-  p.Pattern(new[]{"#######"," ##### ","  ###  ","   #   "},375,237,Dots.Teal,Dots.Teal);
-  Hit("zone",12,230,376,18,OpenZones);
+  Panel(p,8,230,CW-16,24);
+  Caption(p,"時計の地域",18,236);
+  p.Sunken(92,233,CW-106,18,zo?Dots.Paper:Dots.White,Dots.Ink);
+  p.Text(p.Fit(zones.Count>0?zones[zone].DisplayName:"",CW-134,Dots.Body),98,236,Dots.Body,Dots.Ink);
+  p.Pattern(new[]{"#######"," ##### ","  ###  ","   #   "},CW-28,240,Dots.Teal,Dots.Teal);
+  Hit("zone",8,230,CW-16,24,OpenZones);
   // Keys.
   int x=12;
-  foreach(var k in new[]{"Space|停止","N|次へ","S|撮影","J|手帳","矢印|辺を移動","Esc|終了"}){
-   var part=k.Split('|');x+=Key(p,part[0],x,256)+3;x+=p.Text(part[1],x,257,Dots.Body,Dots.Muted)+9;
+  foreach(var k in new[]{"Space|止める","N|次へ行く","S|写真","J|手帳","矢印|置く場所","Esc|終わる"}){
+   var part=k.Split('|');x+=Key(p,part[0],x,260)+3;x+=p.Text(part[1],x,261,Dots.Body,Dots.Muted)+8;
   }
-  x=12;
-  foreach(var k in new[]{"1|陸地","2|海","3|巣","4|火山","5|浅瀬","6|極地","7|河口","8|密林"}){
-   var part=k.Split('|');x+=Key(p,part[0],x,273)+2;x+=p.Text(part[1],x,274,Dots.Body,Dots.Muted)+6;
-  }
-  p.HLine(12,294,376,Dots.Sand);
-  p.Text(strip!=null&&strip.VerticalBand?"窓の幅":"窓の高さ",12,306,Dots.Body,Dots.Ink);
-  Button(p,"less",80,301,25,21,"−",false,()=>SizeBy(-8));
-  p.Center(ShownPixels+" px",106,58,306,Dots.Body,Dots.Ink);
-  Button(p,"more",165,301,25,21,"+",false,()=>SizeBy(8));
-  Button(p,"autoSize",198,301,48,21,"自動",Pixels==0,()=>Pixels=0);
-  p.Text("内側の端でドラッグも可",255,306,Dots.Body,Dots.Muted);
-  p.HLine(0,330,CW,Dots.Sand);p.Fill(0,331,CW,CH-331,Dots.Page);
-  Button(p,"events",12,338,106,22,"出来事の発生率",false,()=>editing=true);
-  Button(p,"cancel",228,338,76,22,"キャンセル",false,()=>{DialogResult=DialogResult.Cancel;});
-  Button(p,"save",312,338,76,22,"保存",true,Save);
+  Talk(p);
+  Footer(p);
+  Button(p,"events",12,338,130,22,"出来事の起こりやすさ",false,()=>editing=true);
+  Button(p,"cancel",CW-172,338,76,22,"やめる",false,()=>{DialogResult=DialogResult.Cancel;});
   if(picking)ZonePicker(p);
  }
  void ZonePicker(Pix p){
@@ -244,8 +365,8 @@ class ViewerOptions:PixelForm {
   p.Fill(ZoneX+2,ZoneY-18+2,ZoneW,h,Dots.Ink);
   p.Box(ZoneX,ZoneY-18,ZoneW,h,Dots.Paper,Dots.Ink);
   p.Fill(ZoneX+1,ZoneY-17,ZoneW-2,15,Dots.Pine);
-  p.Text("タイムゾーンを選ぶ",ZoneX+6,ZoneY-16,Dots.Body,Dots.White);
-  p.Right("Esc で閉じる",ZoneX+ZoneW-6,ZoneY-16,Dots.Body,Dots.Mint);
+  p.Text("どの地域の時刻にする？",ZoneX+6,ZoneY-16,Dots.Body,Dots.White);
+  p.Right("Esc でもどる",ZoneX+ZoneW-6,ZoneY-16,Dots.Body,Dots.Mint);
   Hit("panel",ZoneX,ZoneY-18,ZoneW,h,null,step=>{zoneTop=Math.Max(0,Math.Min(zones.Count-ZoneRows,zoneTop+step*3));},false);
   for(int r=0;r<ZoneRows;r++){
    int i=zoneTop+r;if(i>=zones.Count)break;
@@ -275,6 +396,7 @@ class ViewerOptions:PixelForm {
     case Keys.PageDown:PickZone(zone+ZoneRows);Invalidate();return true;
    }
   }else{
+   if(key>=Keys.D1&&key<Keys.D1+World.SceneCount){Choose(key-Keys.D1+1);Invalidate();return true;}
    switch(key){
     case Keys.Escape:DialogResult=DialogResult.Cancel;return true;
     case Keys.Enter:Save();return true;
@@ -291,8 +413,8 @@ class ViewerOptions:PixelForm {
   w.odds=(int[])chances.Clone();
   w.geological=geological;w.rate=speed;
   w.calm=calm;w.eco=economy;w.alwaysOnTop=pinned;
-  int next=choice-1;
-  if(next>=0&&w.Current!=next&&(next!=w.focus||next==5))w.Choose(next);
+  int next=scenes[choice].focus;
+  if(next>=0&&!w.Shows(next)&&(next!=w.focus||next==5))w.Choose(next);
   w.focus=next;
   w.ApplyOptions();
  }

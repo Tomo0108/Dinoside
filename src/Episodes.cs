@@ -24,6 +24,8 @@ partial class World {
   Begin(next);
  }
  void Begin(int id){
+  if(id==6){PolarNight();return;}
+  if(id==7){FollowingEstuary();return;}
   jungle=false;
   episode=id;mother=null;visitor=null;hatched=0;
   if(id==5){

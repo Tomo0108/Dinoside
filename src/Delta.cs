@@ -26,9 +26,9 @@ partial class World {
  }
  bool Delta {get{return episode==0&&site!=null&&site.kind==13&&
   (site.name=="Spinosaurus aegyptiacus"||site.name=="Suchomimus tenerensis"||site.name=="Baryonyx walkeri");}}
- public void NextEstuary(){
-  int index=!Delta?0:site.name=="Spinosaurus aegyptiacus"?1:site.name=="Suchomimus tenerensis"?2:0;
-  Estuary(index);Instant();
+ public void NextEstuary(){FollowingEstuary();Instant();}
+ void FollowingEstuary(){
+  Estuary(!Delta?0:site.name=="Spinosaurus aegyptiacus"?1:site.name=="Suchomimus tenerensis"?2:0);
  }
  void Estuary(int index){
   string name=new[]{"Spinosaurus aegyptiacus","Suchomimus tenerensis","Baryonyx walkeri"}[index%3];

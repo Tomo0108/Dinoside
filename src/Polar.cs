@@ -10,13 +10,14 @@ partial class World {
  int[] polarBase;
  int polarH;
  double dayOffset;
- public void NorthernLights(){
-  visit=episode=hatched=0;mother=visitor=null;
+ public void NorthernLights(){visit=0;PolarNight();Instant();}
+ void PolarNight(){
+  episode=hatched=0;mother=visitor=null;
   var places=db.Where(f=>f.mapped&&f.kind==6&&f.lat>61).ToArray();
   var f0=places[rng.Next(places.Length)];
   Scene(f0,(f0.old+f0.young)/2);
   dayOffset=.43;day=.75;
-  Instant();Survey();
+  Survey();
  }
  void PreparePolar(){
   tundra=null;polarBase=null;

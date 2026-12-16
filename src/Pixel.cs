@@ -255,10 +255,22 @@ abstract class PixelForm:Form {
   var old=Region;Region=shape;if(old!=null)old.Dispose();
  }
 
+ // A stepped contour keeps the corners crisp at every integer zoom.
+ static readonly int[] cornerInset={4,2,1,1};
+ protected static void MeasurePanel(Pix p,int x,int y,int width,int height,Color fill){
+  int rows=cornerInset.Length;
+  p.Fill(x,y+rows,width,height-2*rows,fill);
+  for(int j=0;j<rows;j++){
+   int inset=cornerInset[j];
+   p.HLine(x+inset,y+j,width-2*inset,fill);
+   p.HLine(x+inset,y+height-1-j,width-2*inset,fill);
+  }
+ }
  // Registers a clickable region for the frame being drawn.
  protected void Hit(string id,int x,int y,int w,int h,Action click,Action<int> wheel=null,bool hand=true){
   hots.Add(new Hot{id=id,r=new Rectangle(x,y,w,h),click=click,wheel=wheel,hand=hand&&click!=null});
  }
+ protected string Hover{get{return hover;}}
  protected bool Hovered(string id){return hover==id;}
  protected bool Pressed(string id){return press==id&&hover==id;}
  protected Point Mouse{get{return mouse;}}

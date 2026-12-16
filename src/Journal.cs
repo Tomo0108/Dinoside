@@ -749,17 +749,6 @@ class Journal:PixelForm {
   }
  }
  const int MeasureGap=8,MeasureWidth=(HeroW+4-MeasureGap)/2,MeasureHeight=22;
- // A stepped contour keeps the corners crisp at every integer zoom.
- static readonly int[] cornerInset={4,2,1,1};
- static void MeasurePanel(Pix p,int x,int y,int width,int height,Color fill){
-  int rows=cornerInset.Length;
-  p.Fill(x,y+rows,width,height-2*rows,fill);
-  for(int j=0;j<rows;j++){
-   int inset=cornerInset[j];
-   p.HLine(x+inset,y+j,width-2*inset,fill);
-   p.HLine(x+inset,y+height-1-j,width-2*inset,fill);
-  }
- }
  void Measurement(Pix p,int left,string label,string number,string unit){
   int top=HeroY-5-MeasureHeight,y=top+5;
   MeasurePanel(p,left,top,MeasureWidth,MeasureHeight,Dots.Line);
