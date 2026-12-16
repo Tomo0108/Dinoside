@@ -219,7 +219,7 @@ class ViewerOptions:PixelForm {
   {"eco","動きを1秒に12コマまでおさえて、\nパソコンの電力を節約します。"},
   {"pin","ほかのウィンドウよりも手前に表示します。\n恐竜たちが、いつでも見えるようになります。"},
   {"age","オンにすると「150 Ma」、\nオフにすると「紀元前15000万年」のように表示します。"},
-  {"size","恐竜たちの窓の大きさを変えます。\n窓の内側の端を、ドラッグして変えることもできます。"},
+  {"size","ウィンドウの大きさを変えます。\n画面の中央に近い側の端をドラッグしても変更できます。"},
   {"autoSize","画面にあわせて、\nちょうどいい大きさにします。"},
   {"zone","時計に表示する地域を選びましょう。"},
   {"events","嵐や狩り、流れ星などの起こりやすさを、\nひとつずつ変えられます。"},
@@ -333,7 +333,7 @@ class ViewerOptions:PixelForm {
   Switch(p,"eco",SideX+2,117,SideW-4,"電力を節約する",null,economy,()=>economy=!economy);
   Switch(p,"pin",SideX+2,135,SideW-4,"いつも手前に表示する",null,pinned,()=>pinned=!pinned);
   Switch(p,"age",SideX+2,153,SideW-4,"地質年代で表示する",null,geological,()=>geological=!geological);
-  Caption(p,strip!=null&&strip.VerticalBand?"窓の幅":"窓の高さ",SideX,177);
+  Caption(p,strip!=null&&strip.VerticalBand?"ウィンドウの幅":"ウィンドウの高さ",SideX,177);
   Button(p,"less",SideX,193,25,21,"−",false,()=>SizeBy(-8));
   p.Center(ShownPixels+" px",SideX+26,62,198,Dots.Body,Dots.Ink);
   Button(p,"more",SideX+89,193,25,21,"+",false,()=>SizeBy(8));
