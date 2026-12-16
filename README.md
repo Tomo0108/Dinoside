@@ -35,7 +35,18 @@ Dinoside は、デスクトップの端に置く Windows 用の放置型ドッ�
 - 30 秒ごとの自動保存。プレイ中の通信なし
 
 <p align="center">
-  <img src="docs/assets/journal.png" width="640" alt="観察手帳">
+  <img src="docs/assets/herd.gif" width="832" alt="浅瀬を渡るセントロサウルスの群れ"><br>
+  <sub>浅瀬を渡るセントロサウルスの群れ</sub>
+</p>
+
+<p align="center">
+  <img src="docs/assets/rain.gif" width="832" alt="雨の中で枝を引くブラキオサウルス"><br>
+  <sub>雨の中で枝を引くブラキオサウルス</sub>
+</p>
+
+<p align="center">
+  <img src="docs/assets/journal.png" width="640" alt="観察手帳"><br>
+  <sub>観察手帳</sub>
 </p>
 
 ## 操作
