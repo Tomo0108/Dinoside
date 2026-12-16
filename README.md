@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/strip.png" width="960" alt="湖畔を歩く恐竜たち">
+  <img src="docs/assets/desktop.gif" width="832" alt="画面の上端に Dinoside を置き、その下のエディターでコードを書いている様子">
 </p>
 
 Dinoside は、デスクトップの端に置く Windows 用の放置型ドット絵ゲームです。枠のない細長い窓の中で、恐竜たちが食べ、眠り、子を育てます。タスクバーと同じ仕組み（AppBar）で場所を確保するので、最大化したウィンドウとも重なりません。
@@ -40,12 +40,12 @@ Dinoside は、デスクトップの端に置く Windows 用の放置型ドッ�
 </p>
 
 <p align="center">
-  <img src="docs/assets/rain.gif" width="832" alt="雨の中で枝を引くブラキオサウルス"><br>
-  <sub>雨の中で枝を引くブラキオサウルス</sub>
+  <img src="docs/assets/rain.gif" width="832" alt="嵐の中のティラノサウルスとトリケラトプス"><br>
+  <sub>嵐の中のティラノサウルスとトリケラトプス</sub>
 </p>
 
 <p align="center">
-  <img src="docs/assets/journal.png" width="640" alt="観察手帳"><br>
+  <img src="docs/assets/journal.gif" width="576" alt="観察手帳のティラノサウルスのページ"><br>
   <sub>観察手帳</sub>
 </p>
 
