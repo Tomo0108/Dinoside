@@ -22,7 +22,7 @@ obj/
 /tests/ecology-patch/
 /tests/*.zip
 
-# Downloaded source data (URLs are in docs/guide.md)
+# Downloaded source data (URLs are in data/sources.md)
 /data/raw/
 
 # Fonts: redistribution terms not confirmed. See assets/README.md

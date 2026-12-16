@@ -14,7 +14,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Tomo0108/Dinoside/releases/latest"><img src="docs/assets/pixel/release.png" width="696" alt="最新リリース / Windows / C# 5 / .NET Framework 4"></a>
+  <a href="https://github.com/Tomo0108/Dinoside/releases/latest"><img src="https://img.shields.io/github/v/release/Tomo0108/Dinoside?style=flat-square&amp;label=release&amp;color=99572f" alt="最新リリース"></a>
+  <img src="https://img.shields.io/badge/platform-Windows-4f6d7a?style=flat-square" alt="Platform: Windows">
+  <img src="https://img.shields.io/badge/C%23-5-5b7b65?style=flat-square" alt="C# 5">
+  <img src="https://img.shields.io/badge/.NET%20Framework-4-6b5b7b?style=flat-square" alt=".NET Framework 4">
 </p>
 
 <p align="center">
@@ -26,8 +29,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Tomo0108/Dinoside/releases/latest/download/Dinoside.exe"><img src="docs/assets/download.png" width="372" alt="Windows 版をダウンロード"></a>
+  <a href="https://github.com/Tomo0108/Dinoside/releases/latest/download/Dinoside.exe"><img src="docs/assets/download.png" width="520" alt="Windows 版をダウンロード"></a>
 </p>
+
+<p align="center"><img src="docs/assets/pixel/divider.png" width="832" alt=""></p>
 
 <p align="center">
   <img src="docs/assets/pixel/watch.png" width="832" alt="Dinoside の楽しみ方">
@@ -66,36 +71,26 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/journal.gif" width="576" alt="観察手帳のティラノサウルスのページ">
+  <img src="docs/assets/journal.gif" width="832" alt="観察手帳のティラノサウルスのページ">
 </p>
+
+<p align="center"><img src="docs/assets/pixel/divider.png" width="832" alt=""></p>
 
 <p align="center">
   <img src="docs/assets/pixel/play.png" width="832" alt="遊び方">
 </p>
 
 <p align="center">
-  <a href="https://github.com/Tomo0108/Dinoside/releases/latest/download/Dinoside.exe"><img src="docs/assets/pixel/get.png" width="832" alt="Dinoside.exe をダウンロード"></a>
+  <a href="https://github.com/Tomo0108/Dinoside/releases/latest/download/Dinoside.exe"><img src="docs/assets/pixel/get.png" width="520" alt="Dinoside.exe をダウンロード"></a>
 </p>
 
 <p align="center">
   <img src="docs/assets/pixel/steps.png" width="832" alt="　01   書き込みができる好きなフォルダーに保存します。02   ファイルを開くと、画面の下に恐竜の世界が現れます。03   画面の上下左右、好きな場所へドラッグしましょう。">
 </p>
 
-<p align="center">
-  <img src="docs/assets/pixel/save.png" width="832" alt="セーブと動作環境　30 秒ごとに自動でセーブされ、次回は続きから遊べます。セーブデータは Dinoside.exe と同じフォルダーに作られます。64 ビット版 Windows と .NET Framework 4 系に対応しています。遊ぶときにインターネット接続は必要ありません。">
-</p>
+<p align="center"><img src="docs/assets/pixel/launch.gif" width="832" alt="初回起動時のメッセージ。Dinoside.exe には署名がないため、初回に Windows の警告が出る場合があります。「詳細情報」で Dinoside.exe を確認し、「実行」を選びます。"></p>
 
-<p align="center">
-  <img src="docs/assets/pixel/warning.png" width="832" alt="初回起動時のメッセージ　Dinoside.exe には署名がないため、初回に「Windows によってPC が保護されました」と表示されることがあります。入手元を確認し、信頼できる場合にのみ「詳細情報」を押して「実行」を選んでください。">
-</p>
-
-<p align="center">
-  <img src="docs/assets/smartscreen.gif" width="480" alt="詳細情報を押してから実行を押す手順">
-</p>
-
-<p align="center">
-  <img src="docs/assets/pixel/other.png" width="832" alt="ほかの方法で開く　Dinoside.exe を右クリックして「プロパティ」を開きます。「全般」タブの下にある「許可する」にチェックを入れて「OK」を押し、もう一度ファイルを開いてください。">
-</p>
+<p align="center"><img src="docs/assets/pixel/divider.png" width="832" alt=""></p>
 
 <p align="center">
   <img src="docs/assets/pixel/controls.png" width="832" alt="操作">
@@ -105,9 +100,7 @@
   <img src="docs/assets/pixel/keys.png" width="832" alt="何もしなくてもゲームは進みます。キー操作の前にゲームの窓をクリック。↑↓←→・ドラッグ・置く場所を変える。ホイール・窓の太さを変える。J・ダブルクリック・観察手帳を開く。T・右クリック・鑑賞設定を開く。N・次の時代と場所へ行く。S・写真を撮る。Space・止める・もう一度動かす。Esc・ゲームを終わる">
 </p>
 
-<p align="center">
-  <a href="docs/guide.md"><img src="docs/assets/pixel/guide.png" width="832" alt="もっとくわしく知りたいときは、ガイドを開こう！"></a>
-</p>
+<p align="center"><img src="docs/assets/pixel/divider.png" width="832" alt=""></p>
 
 <p align="center">
   <img src="docs/assets/pixel/credits.png" width="832" alt="データとクレジット">
@@ -126,9 +119,5 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/pixel/fonts.png" width="832" alt="フォント　x12y12pxMaruMinya、x14y24pxHeadUpDaisy（hicc）EnkaDotGothic24、Melonano、魔導太丸ゴシック">
-</p>
-
-<p align="center">
-  <img src="docs/assets/pixel/note.png" width="832" alt="　景色や恐竜の色、行動には、ゲームのための創作がふくまれます。">
+  <img src="docs/assets/pixel/note.png" width="832" alt="使用フォントx12y12pxMaruMinya、x14y24pxHeadUpDaisy（hicc）、EnkaDotGothic24、Melonano、魔導太丸ゴシック景色や恐竜の色、行動には、ゲームのための創作がふくまれています。">
 </p>
