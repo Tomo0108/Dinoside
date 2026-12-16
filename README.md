@@ -1,117 +1,110 @@
-<div align="center">
+<p align="center">
+  <img src="docs/assets/icon.png" width="128" alt="Dinoside のアイコン">
+</p>
 
-<img src="docs/assets/icon.png" width="144" alt="Dinoside のアイコン">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.png">
+    <img src="docs/assets/logo-light.png" width="432" alt="Dinoside">
+  </picture>
+</p>
 
-<br><br>
+<p align="center">画面の端で、恐竜たちが暮らしている。</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.png">
-  <img src="docs/assets/logo-light.png" width="360" alt="Dinoside">
-</picture>
-
-<p>画面の端で、恐竜たちが暮らしている。</p>
-
-<p>
-  <a href="https://github.com/Tomo0108/Dinoside/releases/latest"><img src="https://img.shields.io/github/v/release/Tomo0108/Dinoside?style=flat-square&label=release&color=99572f" alt="Release"></a>
+<p align="center">
+  <a href="https://github.com/Tomo0108/Dinoside/releases/latest"><img src="https://img.shields.io/github/v/release/Tomo0108/Dinoside?style=flat-square&amp;label=release&amp;color=99572f" alt="最新リリース"></a>
   <img src="https://img.shields.io/badge/platform-Windows-4f6d7a?style=flat-square" alt="Platform: Windows">
-  <img src="https://img.shields.io/badge/.NET%20Framework-4-6b5b7b?style=flat-square" alt=".NET Framework 4">
   <img src="https://img.shields.io/badge/C%23-5-5b7b65?style=flat-square" alt="C# 5">
-  <img src="https://img.shields.io/github/last-commit/Tomo0108/Dinoside?style=flat-square&color=8a7a52" alt="Last commit">
+  <img src="https://img.shields.io/badge/.NET%20Framework-4-6b5b7b?style=flat-square" alt=".NET Framework 4">
 </p>
 
-<p>
-  <a href="https://github.com/Tomo0108/Dinoside/releases/latest"><b>ダウンロード</b></a>
-  &nbsp;·&nbsp; <a href="#特徴">特徴</a>
-  &nbsp;·&nbsp; <a href="#はじめかた">はじめかた</a>
-  &nbsp;·&nbsp; <a href="#操作">操作</a>
-  &nbsp;·&nbsp; <a href="docs/guide.md">ガイド</a>
+<p align="center">
+  <img src="docs/assets/desktop.gif" width="832" alt="画面の上端に Dinoside を置き、その下のエディターでコードを書いている様子">
 </p>
 
-<br>
+Dinoside は、デスクトップの端に置いておくだけの放置型ドット絵ゲームです。作業をしている間も、細長い窓の中で恐竜たちが食べ、眠り、子を育てます。
 
-<img src="docs/assets/desktop.gif" width="820" alt="画面の上端に Dinoside を置き、その下のエディターでコードを書いている様子">
+窓はタスクバーと同じ仕組みで場所を確保します。ほかのウィンドウを最大化しても重なりません。
 
-</div>
+<p align="center">
+  <a href="https://github.com/Tomo0108/Dinoside/releases/latest/download/Dinoside.exe"><img src="docs/assets/download.png" width="372" alt="Windows 版をダウンロード"></a><br>
+  <sub>約 114 MB・インストール不要</sub>
+</p>
 
-<br>
+## 見どころ
 
-Dinoside は、デスクトップの端に置いて眺める、Windows 用の放置型ドット絵ゲームです。
+### 群れで生きる
 
-細長い窓の中で、恐竜たちが食べ、眠り、群れをつくり、子を育てます。タスクバーと同じ仕組み（AppBar）で場所を確保するので、作業中のウィンドウとは重なりません。
+仲間と川を渡り、並んで眠り、親は幼い子を連れて歩きます。狩りや争いが起こり、卵がかえり、世代が移り変わります。
 
-<br>
+<p align="center">
+  <img src="docs/assets/herd.gif" width="832" alt="浅瀬を渡るセントロサウルスの群れ">
+</p>
 
-## 特徴
+### 空も大地も移り変わる
 
-|見どころ|内容|
-|:--|:--|
-|画面の端に住む|上下左右どの辺にも吸着。太さはドラッグかホイールで調整|
-|化石記録に基づく生き物|1,629 種が、年代と産地の合う仲間と一緒に現れる|
-|生態系として動く|体格に応じた捕食者の数、群れ、親子、世代交代|
-|移り変わる景色|昼夜と四季、嵐、山火事、噴火、オーロラ|
-|観察手帳|出会った種の解説、全長と体重、個体の系譜を記録|
-|静かに続く|30 秒ごとに自動保存。プレイ中の通信なし|
+昼と夜、四季がめぐります。嵐や山火事、噴火が起こり、夜空にオーロラがかかることもあります。静かに眺めたいときは「穏やかに過ごす」で、災害と狩りを止められます。
 
-<br>
+<p align="center">
+  <img src="docs/assets/rain.gif" width="832" alt="嵐の中のティラノサウルスとトリケラトプス">
+</p>
 
-<div align="center">
+### 1,629 種の恐竜
 
-<img src="docs/assets/herd.gif" width="820" alt="浅瀬を渡るセントロサウルスの群れ"><br>
-<sub>浅瀬を渡るセントロサウルスの群れ</sub>
+化石の記録をもとに、年代と産地の合う恐竜が一緒に現れます。ドット絵は 1 種ずつ用意しています。
 
-<br><br>
+<p align="center">
+  <img src="docs/assets/lineup.png" width="832" alt="全長の比較。ヴェロキラプトル 1.8 m、アンキロサウルス 7 m、トリケラトプス 9 m、パラサウロロフス 11 m、ティラノサウルス 12 m、アラモサウルス 21 m"><br>
+  <sub>全長の比率で並べた 6 種。ゲーム内では見やすい大きさに調整しています</sub>
+</p>
 
-<img src="docs/assets/rain.gif" width="820" alt="嵐の中のティラノサウルスとトリケラトプス"><br>
-<sub>嵐の中のティラノサウルスとトリケラトプス</sub>
+### 出会いを残す観察手帳
 
-<br><br>
+出会った恐竜は観察手帳に加わります。大きさや解説のほか、いま暮らしている個体の成長や親子関係も確かめられます。
 
-<img src="docs/assets/journal.gif" width="600" alt="観察手帳のティラノサウルスのページ"><br>
-<sub>観察手帳。人と並べて大きさを比べられる</sub>
-
-</div>
-
-<br>
+<p align="center">
+  <img src="docs/assets/journal.gif" width="576" alt="観察手帳のティラノサウルスのページ">
+</p>
 
 ## はじめかた
 
-1. [Releases](https://github.com/Tomo0108/Dinoside/releases/latest) から `Dinoside.exe` をダウンロード
-2. 書き込みできる好きなフォルダに置く
-3. ダブルクリックで起動。インストールは不要
+1. [Dinoside.exe をダウンロード](https://github.com/Tomo0108/Dinoside/releases/latest/download/Dinoside.exe)し、書き込みのできるフォルダーに置きます。
+2. 開くと、画面の下端で世界が動き始めます。
+3. 好きな辺までドラッグして、置き場所を決めます。上下左右のどこにでも置けます。
 
-設定とセーブデータは exe と同じフォルダに保存されます。動作環境は 64 ビット版 Windows と .NET Framework 4 系です。
+続きは 30 秒ごとに同じフォルダーへ自動保存されます。プレイ中の通信はありません。64 ビット版の Windows と .NET Framework 4 系で動きます。
 
-<details>
-<summary>初回起動時に「Windows によって PC が保護されました」と出たら</summary>
+### 「Windows によって PC が保護されました」と出たら
 
-<br>
-
-exe に署名がないため、初回は必ずこの警告が出ます。「詳細情報」を押し、続けて「実行」を押すと起動します。
+exe に署名がないため、初回に表示されます。「詳細情報」を押し、続けて「実行」を押すと起動します。
 
 <p align="center">
-  <img src="docs/assets/smartscreen.gif" width="440" alt="詳細情報を押してから実行を押す手順">
+  <img src="docs/assets/smartscreen.gif" width="480" alt="詳細情報を押してから実行を押す手順">
 </p>
 
-exe を右クリックして「プロパティ」を開き、「全般」タブの下にある「許可する」にチェックを入れて「OK」を押す方法もあります。
+<details>
+<summary>プロパティから許可する方法</summary>
+
+exe を右クリックして「プロパティ」を開き、「全般」タブの下にある「許可する」にチェックを入れて「OK」を押します。
 
 </details>
 
-<br>
-
 ## 操作
 
-|キー|マウス|動作|
-|:--|:--|:--|
-|<kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd>|ドラッグ|置く辺を変える|
-|<kbd>J</kbd>|ダブルクリック|観察手帳|
-|<kbd>T</kbd>|右クリック|鑑賞設定|
-|<kbd>N</kbd>||次の場面|
-|<kbd>Space</kbd>||一時停止|
-|<kbd>Esc</kbd>||終了|
+何もしなくても進みます。キーは、窓を一度クリックしてから使えます。
 
-ほかの操作と各場面の説明は [ガイド](docs/guide.md) にあります。
+| 操作 | できること |
+| :-- | :-- |
+| ドラッグ、<kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> | 置く辺を変える |
+| ホイール | 窓の太さを変える |
+| <kbd>J</kbd>、ダブルクリック | 観察手帳を開く |
+| <kbd>T</kbd>、右クリック | 鑑賞設定を開く |
+| <kbd>N</kbd> | 次の時代と場所へ移る |
+| <kbd>S</kbd> | 写真を撮る |
+| <kbd>Space</kbd> | 一時停止と再開 |
+| <kbd>Esc</kbd> | 終了 |
 
-<br>
+場面ごとの見どころや細かな設定は [ガイド](docs/guide.md) にまとめています。
 
 ## ビルド
 
@@ -119,16 +112,14 @@ exe を右クリックして「プロパティ」を開き、「全般」タブ�
 build.cmd
 ```
 
-Windows 付属の C# コンパイラだけでビルドでき、直下に `Dinoside.exe` ができます。画面用のドットフォントはリポジトリに含めていません。なくてもビルドできますが、入れ方は [assets/README.md](assets/README.md) にあります。
-
-<br>
+Windows 付属の C# コンパイラだけで Dinoside.exe ができます。画面用のドットフォントはリポジトリに含めていません。なくてもビルドでき、入れ方は [assets/README.md](assets/README.md) で説明しています。
 
 ## データとクレジット
 
-- 化石の産出記録と分類　[Paleobiology Database](https://paleobiodb.org/)
-- 全長と体重　査読論文、博物館の資料など。種ごとの出典は [size-sources.tsv](data/size-sources.tsv)、資料のない種の扱いは [sizes.md](data/sizes.md)
-- フォント　x12y12pxMaruMinya、x14y24pxHeadUpDaisy（hicc）、EnkaDotGothic24、Melonano、魔導太丸ゴシック
+| | |
+| :-- | :-- |
+| 化石の産出記録と分類 | [Paleobiology Database](https://paleobiodb.org/) |
+| 全長と体重 | 査読論文や博物館の資料など。[種ごとの出典](data/size-sources.tsv)、[資料のない種の扱い](data/sizes.md) |
+| フォント | x12y12pxMaruMinya と x14y24pxHeadUpDaisy（hicc）、EnkaDotGothic24、Melonano、魔導太丸ゴシック |
 
-<br>
-
-<p align="center"><sub>景観、体色、行動には創作を含みます。</sub></p>
+景観、体色、行動には創作を含みます。
