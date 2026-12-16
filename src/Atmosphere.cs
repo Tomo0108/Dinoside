@@ -115,7 +115,11 @@ partial class World {
    int back=p[i];
    if(noon)back=DaySun(back,u,v,d,strength);
    else if(d<=1)back=Mix(back,moon?MoonRock(u,v,d):Mix(SunSurface(u,v,d,.54),0xfffee1,Clamp(1.28-d)),strength);
-   else back=Mix(back,moon?0x9bc3ff:0xffb637,strength*Smooth(Clamp((36-d)/32))*.72/(1+.37*d));
+   else {
+    double glow=Smooth(Clamp((36-d)/32))*.72/(1+.37*d);
+    if(!moon&&d<16)glow+=.52*Corona(Math.Atan2(v,u),Math.Sqrt(d));
+    back=Mix(back,moon?0x9bc3ff:0xffb637,strength*glow);
+   }
    p[i]=moon?back:CloudForeground(i,back);
   }
  }

@@ -79,6 +79,20 @@ partial class World {
  int CloudForeground(int i,int back){
   return Mix(back,p[i],SunBlocked(i));
  }
+ // Independent motion at the limb and in the longer rays. All phases use
+ // simulation time so the light freezes along with the rest of the scene.
+ double Corona(double angle,double r){
+  if(r>=3.9)return 0;
+  double a=angle-.105*time-.032*Math.Sin(.81*time);
+  double b=angle+.072*time;
+  double beam=.5+.5*Math.Cos(8*a+.38*Math.Sin(3*b));
+  beam*=beam;beam*=beam;beam*=beam;beam*=beam;
+  double silk=.5+.5*Math.Cos(21*b+1.35*Math.Sin(6*a));
+  silk*=silk;silk*=silk;
+  double length=2.94+.55*Math.Cos(4*a)+.36*Math.Sin(3*b+time);
+  return .53*beam*Smooth(Clamp((length-r)/1.72))+
+         .32*silk*Smooth(Clamp((2.13-r)/1.08));
+ }
  int DaySun(int sky,double u,double v,double d,double light){
   if(light<=0||d>=36)return sky;
   double r=Math.Sqrt(d);
@@ -92,19 +106,8 @@ partial class World {
   }
   double gap=r-1;
   double haze=Smooth(Clamp((6-r)/4.8));
-  double angle=Math.Atan2(v,u);
-  double rays=0;
-  if(r<3.8){
-   // Paired long beams and a shorter, irregular fringe.
-   double drift=.045*Math.Sin(time*.29);
-   double beam=.5+.5*Math.Cos(8*(angle+drift)+.34*Math.Sin(4*angle));
-   beam*=beam;beam*=beam;beam*=beam;beam*=beam;
-   double silk=.5+.5*Math.Cos(23*angle+1.8*Math.Sin(7*angle)-drift*3);
-   silk*=silk;silk*=silk;
-   double length=2.95+.58*Math.Cos(4*angle)+.2*Math.Sin(3*angle);
-   rays=.49*beam*Smooth(Clamp((length-r)/1.85))+
-        .24*silk*Smooth(Clamp((1.94-r)/.9));
-  }
+  double rays=r<3.9?Corona(Math.Atan2(v,u),r):0;
+  gap*=1+.085*Math.Sin(time*1.18);
   double glow=1/(1+gap*gap*2.6);
   int c=Mix(sky,0xfff4ce,light*haze*(.28/(1+.42*gap)+rays));
   c=Mix(c,0xffce66,light*.58*glow);
@@ -220,17 +223,11 @@ partial class World {
     // Keep the inner glow. Fade by squared radius to zero with zero slope
     // before the rectangular scan limit, including diagonal pixels.
     double falloff=.84/(1+.26*d);
-    if(d<8){
-     double angle=Math.Atan2(y-cy,x-cx);
-     double ray=Math.Pow(.5+.5*Math.Cos(angle*12+.13*Math.Sin(time*.72)),6);
-     falloff+=ray*(.15+.08*Math.Cos(5*angle+time*.33))*Smooth(Clamp((8-d)/7));
-    }
+    double rays=d<16?Corona(Math.Atan2(y-cy,x-cx),Math.Sqrt(d)):0;
+    falloff+=.38*rays;
     falloff*=Smooth(Clamp((36-d)/32));
     {
-     double angle=Math.Atan2(y-cy,x-cx);
-     double streak=Math.Pow(.5+.5*Math.Cos(9*angle+.31*Noise(angle*3,time*.14)),9);
-     double glint=.62+.31*Math.Sin(time*1.25+angle*4);
-     double corona=Smooth(Clamp((10-d)/9))*(.28*streak*glint+.47/(1+4*(d-1)));
+     double corona=.45*rays+Smooth(Clamp((10-d)/9))*.47/(1+4*(d-1));
      falloff=falloff*(1-.51*low)+low*corona;
      if(low>.1)back=Mix(back,0xffe69a,v*low*corona);
     }
@@ -909,9 +906,16 @@ partial class World {
      var body=s.animals[j];body.f=db.First(z=>z.name==deadNames[j]);body.age=75;body.Act("dead",s.time+9);
     }
     s.Frame().Save("bones.png");
-    for(int id=(int)Plant.RexBones;id<=(int)Plant.RaptorBones;id++)
-     Require(Tile((Plant)id,64,17).Count(pixel=>pixel!=0)>120);
-    log.WriteLine("PASS six skeleton silhouettes");
+    var shapes=new System.Collections.Generic.List<int[]>();
+    for(int j=0;j<deadNames.Length;j++){
+     var body=s.animals[j];
+     FallenBody tile;
+     Require(s.fallenBodies.TryGetValue(body,out tile)&&tile.species==body.f);
+     Require(tile.bones.Any(c=>c==0xfff6d5)&&tile.bones.Count(c=>c!=0)>tile.width);
+     Require(!shapes.Any(other=>other.SequenceEqual(tile.bones)));
+     shapes.Add(tile.bones);
+    }
+    log.WriteLine("PASS six species-specific skeleton silhouettes");
     var roll=new World(960,148,381);
     roll.Frame();
     roll.p=(int[])roll.bg.Clone();roll.Glitter(.48,113,130,1,false);

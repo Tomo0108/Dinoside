@@ -16,7 +16,7 @@ sealed class SimulationRandom {
  public int Next(int max){return (int)(NextDouble()*max);}
 }
 partial class World {
- const int version=506;
+ const int version=507;
  public static readonly string saveFile=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"autosave.dino");
  public bool backupUsed,saveFailed;
  static byte[] catalogHash;
@@ -47,6 +47,10 @@ partial class World {
    b.Write(airTravel);b.Write(airSpeed);
    foreach(var actor in animals)b.Write(actor.burningUntil);
    b.Write(westBoost);b.Write(eastBoost);b.Write(eggTaken);b.Write(stormLength);b.Write(elasmosaurusSeen?1:0);
+   foreach(var actor in animals)if(actor.mode=="dead"){
+    b.Write(actor.biteDepth!=null);
+    if(actor.biteDepth!=null)foreach(double depth in actor.biteDepth)b.Write(depth);
+   }
    b.Flush();byte[] raw=data.ToArray();
    using(var sha=SHA256.Create())b.Write(sha.ComputeHash(raw));
    return data.ToArray();
@@ -78,6 +82,12 @@ partial class World {
     if(format>=505)s.stormLength=Real(b);
     // v506 bits 1 and 2 were scenery. Keep only the long-necked reptile sighting.
     if(format>=506)s.elasmosaurusSeen=(Index(b,8)&1)!=0;
+    if(format>=507)foreach(var actor in s.animals)if(actor.mode=="dead"&&b.ReadBoolean()){
+     actor.biteDepth=new double[BiteColumns];
+     for(int i=0;i<BiteColumns;i++){
+      double depth=Real(b);Require(depth>=0&&depth<=1);actor.biteDepth[i]=depth;
+     }
+    }
     Require(data.Position==size);
     if(s.WetField)s.animals.RemoveAll(a=>a.age<0);
     s.ClearWaterFire();

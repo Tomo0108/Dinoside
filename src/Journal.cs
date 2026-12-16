@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.IO;
 using System.Collections.Generic;
@@ -445,10 +445,9 @@ sealed class BodySize {
  static string Value(double n){
   return n.ToString(n>=100?"#,0":n>=1?"0.#":"0.##",System.Globalization.CultureInfo.InvariantCulture);
  }
- public string Length{get{return Value(length)+" m";}}
- public string Mass{get{return kg>=1000?Value(kg/1000)+" t":kg<1?Value(kg*1000)+" g":Value(kg)+" kg";}}
- public string LengthLabel{get{return "Length";}}
- public string MassLabel{get{return "Weight";}}
+ public string Length{get{return Value(length);}}
+ public string Mass{get{return Value(kg>=1000?kg/1000:kg<1?kg*1000:kg);}}
+ public string MassUnit{get{return kg>=1000?"t":kg<1?"g":"kg";}}
 }
 class Journal:PixelForm {
  static readonly Dictionary<string,string> readings=LoadReadings();
@@ -527,8 +526,8 @@ class Journal:PixelForm {
  // Layout, in dots.
  const int CW=576,CH=362,Split=212;
  const int ListX=8,ListY=88,ListW=188,RowH=34,Rows=7;
- const int HeroX=224,HeroY=95,HeroW=340,HeroH=99;
- const int NoteY=248,BoxY=285,TableY=BoxY+16,PeopleRows=3,PeopleH=17;
+ const int HeroX=224,HeroY=102,HeroW=340,HeroH=99;
+ const int NoteY=255,BoxY=291,TableY=BoxY+16,PeopleRows=3,PeopleH=16;
  public Journal(World state,Animal pickAnimal=null):base(CW,CH){
   ImeMode=ImeMode.NoControl;
   selected=pickAnimal;world=state;catalog=world.Seen();
@@ -644,7 +643,7 @@ class Journal:PixelForm {
    Hit("clear",185,39,16,16,()=>Type(""));
   }
   
-  Segments(p,"filter",8,62,196,18,new[]{"すべて "+catalog.Count,"いまいる "+groups.Count(z=>z.Value.Count>0)},live?1:0,i=>SetFilter(i==1));
+  Segments(p,"filter",8,62,196,18,new[]{"すべて "+catalog.Count,"出現中！ "+groups.Count(z=>z.Value.Count>0)},live?1:0,i=>SetFilter(i==1));
   // List.
   Hit("list",ListX,ListY,ListW+8,RowH*Rows,null,step=>{listTop+=step*2;ClampList();},false);
   for(int r=0;r<Rows;r++){
@@ -749,6 +748,27 @@ class Journal:PixelForm {
    p.Text(d.f.name,x,61,Dots.Body,Dots.Teal);
   }
  }
+ const int MeasureGap=8,MeasureWidth=(HeroW+4-MeasureGap)/2,MeasureHeight=22;
+ // A stepped contour keeps the corners crisp at every integer zoom.
+ static readonly int[] cornerInset={4,2,1,1};
+ static void MeasurePanel(Pix p,int x,int y,int width,int height,Color fill){
+  int rows=cornerInset.Length;
+  p.Fill(x,y+rows,width,height-2*rows,fill);
+  for(int j=0;j<rows;j++){
+   int inset=cornerInset[j];
+   p.HLine(x+inset,y+j,width-2*inset,fill);
+   p.HLine(x+inset,y+height-1-j,width-2*inset,fill);
+  }
+ }
+ void Measurement(Pix p,int left,string label,string number,string unit){
+  int top=HeroY-5-MeasureHeight,y=top+5;
+  MeasurePanel(p,left,top,MeasureWidth,MeasureHeight,Dots.Line);
+  MeasurePanel(p,left+1,top+1,MeasureWidth-2,MeasureHeight-2,Dots.White);
+  p.Text(label,left+10,y,Dots.Body,Dots.Pine);
+  int right=left+MeasureWidth-10;
+  p.Right(unit,right,y,Dots.Body,Dots.Pine);
+  p.Right(number,right-p.Measure(unit,Dots.Body)-4,y-6,Dots.Latin,Dots.Teal);
+ }
  void Details(Pix p){
   int x=HeroX;
   var d=Current;
@@ -759,9 +779,8 @@ class Journal:PixelForm {
   }
   DrawName(p,x,d);
   var size=BodySize.Of(d.f);
-  int valueX=x+p.Text(size.LengthLabel,x,77,Dots.Body,Dots.Muted)+7;
-  int weightX=valueX+p.Text(size.Length,valueX,77,Dots.Body,Dots.Pine)+22;
-  p.Text(size.Mass,weightX+p.Text(size.MassLabel,weightX,77,Dots.Body,Dots.Muted)+7,77,Dots.Body,Dots.Pine);
+  Measurement(p,x-2,"Length",size.Length,"m");
+  Measurement(p,x-2+MeasureWidth+MeasureGap,"Weight",size.Mass,size.MassUnit);
   int count=groups[d].Count;
   p.Box(x-2,HeroY-2,HeroW+4,HeroH+23,Dots.Night,Dots.Ink);
   Specimen(p,d);
@@ -877,8 +896,9 @@ class Journal:PixelForm {
     if(Wrap(p,entry.Value,HeroW-14).Count>2)throw new InvalidDataException("Note too long "+entry.Key);
    foreach(var d in catalog){
     var size=BodySize.Of(d.f);
-    if(size.length<=0||size.kg<=0||p.Measure(size.LengthLabel+size.Length,Dots.Body)>148||
-       p.Measure(size.MassLabel+size.Mass,Dots.Body)>148)throw new InvalidDataException("Size label "+d.f.name);
+    int room=MeasureWidth-10-Math.Max(p.Measure("Length",Dots.Body),p.Measure("Weight",Dots.Body))-8-4-10;
+    if(size.length<=0||size.kg<=0||p.Measure(size.Length,Dots.Latin)+p.Measure("m",Dots.Body)>room||
+       p.Measure(size.Mass,Dots.Latin)+p.Measure(size.MassUnit,Dots.Body)>room)throw new InvalidDataException("Size label "+d.f.name);
    }
   }
   Type("!!missing!!");
