@@ -78,7 +78,8 @@ namespace System.Drawing {
   internal readonly SKFont face;
   internal readonly float baseline;
   Font(int size){
-   var type=SKFontManager.Default.MatchCharacter('恐')??SKTypeface.Default;
+   var type=OperatingSystem.IsMacOS()?SKTypeface.FromFamilyName("Hiragino Sans"):SKFontManager.Default.MatchCharacter('恐');
+   if(type==null||!type.ContainsGlyph('あ'))throw new InvalidOperationException("Japanese font unavailable");
    face=new SKFont(type,size){Edging=SKFontEdging.Antialias,Subpixel=false};
    baseline=(float)Math.Round(size*.88);
   }

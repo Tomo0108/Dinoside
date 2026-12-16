@@ -29,10 +29,13 @@ for lib in "$bin"/*.dylib "$bin/createdump"; do
 done
 codesign --force --sign - "$app"
 codesign --verify --deep --strict "$app"
-# Test the signed bundle from a different working directory.
-(cd "$out" && "$bin/Dinoside" --smoke)
-codesign --verify --deep --strict "$app"
 mkdir -p mac/bin
 zip="mac/bin/Dinoside-macOS-$arch.zip"
 ditto -c -k --keepParent "$app" "$zip"
+# Verify the actual archive, including resource seals and executable permissions.
+ditto -x -k "$zip" "$out/unpacked"
+bundle="$out/unpacked/Dinoside.app"
+codesign --verify --deep --strict "$bundle"
+"$bundle/Contents/MacOS/Dinoside" --smoke
+codesign --verify --deep --strict "$bundle"
 shasum -a 256 "$zip"

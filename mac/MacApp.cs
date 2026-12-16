@@ -26,8 +26,9 @@ static class MacApp {
  public static string Data {get;private set;}
  static void Main(string[] args){
   bool test=Array.IndexOf(args,"--smoke")>=0;
-  Data=test?Path.Combine(Path.GetTempPath(),"Dinoside-"+Guid.NewGuid()):Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),"Dinoside");
+  Data=test?Path.Combine(Path.GetTempPath(),"Dinoside-"+Guid.NewGuid()):Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),"Library","Application Support","Dinoside");
   Directory.CreateDirectory(Data);
+  if(test)Directory.SetCurrentDirectory(Data);
   SDL_SetMainReady();
   if(SDL_Init(SDL_INIT_VIDEO)!=0)throw new Exception(SDL_GetError());
   try{
@@ -39,8 +40,18 @@ static class MacApp {
     using var options=new ViewerOptions(world);
     using(var b=journal.Render())b.Save(Path.Combine(Data,"journal.png"));
     using(var b=options.Render())b.Save(Path.Combine(Data,"options.png"));
-    for(int i=0;i<8;i++){
-     world.Choose(i);world.Step(1.0/30);world.Frame();
+    journal.VerifyControls();
+    options.CheckEvents();
+    options.CheckScenes();
+    for(int i=0;i<World.SceneCount;i++){
+     world.Choose(i);world.Step(1.0/30);
+     if(!world.Shows(i))throw new Exception("Scene "+i);
+     var frame=world.Frame();
+     bool varied=false;
+     for(int y=0;y<frame.Height&&!varied;y+=8)
+      for(int x=0;x<frame.Width;x+=8)
+       if(frame.GetPixel(x,y)!=frame.GetPixel(0,0)){varied=true;break;}
+     if(!varied)throw new Exception("Flat frame "+i);
     }
     Console.WriteLine("PASS "+Data);
    }

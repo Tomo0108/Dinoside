@@ -11,7 +11,7 @@ static class GamePaths {
 #if MAC
  public static string Directory=>MacApp.Data;
 #else
- public static string Directory=>AppDomain.CurrentDomain.BaseDirectory;
+ public static string Directory{get{return AppDomain.CurrentDomain.BaseDirectory;}}
 #endif
 }
 partial class Strip:Form {
