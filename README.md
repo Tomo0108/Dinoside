@@ -81,10 +81,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Tomo0108/Dinoside/releases/latest/download/Dinoside.exe"><img src="docs/assets/download.png" width="520" alt="Windows 版をダウンロード"></a>
-</p>
-
-<p align="center">
   <img src="docs/assets/pixel/steps.png" width="832" alt="　01   書き込みができる好きなフォルダーに保存します。02   ファイルを開くと、画面の下に恐竜の世界が現れます。03   画面の上下左右、好きな場所へドラッグしましょう。">
 </p>
 
