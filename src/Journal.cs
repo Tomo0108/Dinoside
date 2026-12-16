@@ -277,15 +277,15 @@ partial class World {
   // in the field so that small plates keep their detail. The person beside
   // the animal shows the true scale.
   static int SpecimenWidth(double meters,int plateW,int plateH,int viewH){
-   return Math.Min((int)Math.Round(55.5*Math.Pow(meters,.25)),(viewH-21)*plateW/plateH);
+   return Math.Min((int)Math.Round(60*Math.Pow(meters,.25)),(viewH-21)*plateW/plateH);
   }
   // Draw one species into a sheet, for the size check.
   internal static void Sheet(string[] names,string file){
-   using(var view=new SpecimenView(340,99))
-   using(var sheet=new Bitmap(680,99*((names.Length+1)/2)))
+   using(var view=new SpecimenView(Journal.HeroW,Journal.HeroH))
+   using(var sheet=new Bitmap(2*Journal.HeroW,Journal.HeroH*((names.Length+1)/2)))
    using(var g=Graphics.FromImage(sheet)){
     for(int i=0;i<names.Length;i++)
-     g.DrawImageUnscaled(view.Render(db.First(f=>f.name==names[i]),2),i%2*340,i/2*99);
+     g.DrawImageUnscaled(view.Render(db.First(f=>f.name==names[i]),2),i%2*Journal.HeroW,i/2*Journal.HeroH);
     sheet.Save(file);
    }
   }
@@ -293,9 +293,9 @@ partial class World {
    int last=0;
    foreach(var f in all){
     var skin=s.GetSkin(f);
-    int width=SpecimenWidth(BodySize.Of(f).length,skin.w,skin.h,99);
-    int free=SpecimenWidth(BodySize.Of(f).length,1000,1,99);
-    if(width<36||width*skin.h/skin.w>78||free<last)throw new InvalidDataException("Journal size "+f.name);
+    int width=SpecimenWidth(BodySize.Of(f).length,skin.w,skin.h,Journal.HeroH);
+    int free=SpecimenWidth(BodySize.Of(f).length,1000,1,Journal.HeroH);
+    if(width<36||width*skin.h/skin.w>Journal.HeroH-21||free<last)throw new InvalidDataException("Journal size "+f.name);
     last=free;
    }
   }
@@ -526,7 +526,8 @@ class Journal:PixelForm {
  // Layout, in dots.
  const int CW=576,CH=362,Split=212;
  const int ListX=8,ListY=88,ListW=188,RowH=34,Rows=7;
- const int HeroX=224,HeroY=102,HeroW=340,HeroH=99;
+ internal const int HeroW=340,HeroH=106;
+ const int HeroX=224,HeroY=201-HeroH;
  const int NoteY=255,BoxY=291,TableY=BoxY+16,PeopleRows=3,PeopleH=16;
  public Journal(World state,Animal pickAnimal=null):base(CW,CH){
   ImeMode=ImeMode.NoControl;
@@ -748,15 +749,15 @@ class Journal:PixelForm {
    p.Text(d.f.name,x,61,Dots.Body,Dots.Teal);
   }
  }
- const int MeasureGap=8,MeasureWidth=(HeroW+4-MeasureGap)/2,MeasureHeight=22;
+ const int MeasureGap=8,MeasureWidth=(HeroW+4-MeasureGap)/2,MeasureHeight=15;
  void Measurement(Pix p,int left,string label,string number,string unit){
-  int top=HeroY-5-MeasureHeight,y=top+5;
+  int top=HeroY-5-MeasureHeight,y=top+1;
   MeasurePanel(p,left,top,MeasureWidth,MeasureHeight,Dots.Line);
   MeasurePanel(p,left+1,top+1,MeasureWidth-2,MeasureHeight-2,Dots.White);
   p.Text(label,left+10,y,Dots.Body,Dots.Pine);
   int right=left+MeasureWidth-10;
   p.Right(unit,right,y,Dots.Body,Dots.Pine);
-  p.Right(number,right-p.Measure(unit,Dots.Body)-4,y-6,Dots.Latin,Dots.Teal);
+  p.Right(number,right-p.Measure(unit,Dots.Body)-4,y,Dots.Body,Dots.Teal);
  }
  void Details(Pix p){
   int x=HeroX;
@@ -886,8 +887,8 @@ class Journal:PixelForm {
    foreach(var d in catalog){
     var size=BodySize.Of(d.f);
     int room=MeasureWidth-10-Math.Max(p.Measure("Length",Dots.Body),p.Measure("Weight",Dots.Body))-8-4-10;
-    if(size.length<=0||size.kg<=0||p.Measure(size.Length,Dots.Latin)+p.Measure("m",Dots.Body)>room||
-       p.Measure(size.Mass,Dots.Latin)+p.Measure(size.MassUnit,Dots.Body)>room)throw new InvalidDataException("Size label "+d.f.name);
+    if(size.length<=0||size.kg<=0||p.Measure(size.Length,Dots.Body)+p.Measure("m",Dots.Body)>room||
+       p.Measure(size.Mass,Dots.Body)+p.Measure(size.MassUnit,Dots.Body)>room)throw new InvalidDataException("Size label "+d.f.name);
    }
   }
   Type("!!missing!!");
